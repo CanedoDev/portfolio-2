@@ -122,9 +122,12 @@ export async function criaCena(cv,{telas=[],leve=false,raiz='',dpMao=.5}={}){
  const tamanho=(w,h,d)=>{W=Math.round(w*d);H=Math.round(h*d);DP=d;cv.width=W;cv.height=H};
  // e={mao:{pose,rot,ancora,alvo,esc,vis}, vidros:[{g,pos,rot,esc,vis,img,iw,ih,iz,uv,forca,luz,toque,junta,fosco,escuro}], t,rol,gira,poeira,brilho}
  function quadro(e){
-  const as=W/H,tn=Math.tan(FOV/2),VP=mul(persp(FOV,as,1,60),olhar(OL,[0,0,0]));
+  const as=W/H,tn=Math.tan(FOV/2),perspectiva=persp(FOV,as,1,60);
+  const y=e.cameraY||0,olho=[0,y,OL[2]];
+  const VP=mul(perspectiva,olhar(olho,[0,y,0]));
+  const VPpoeira=y?mul(perspectiva,olhar(OL,[0,0,0])):VP;
   const m=e.mao,temMao=m&&m.vis>.002,vs=(e.vidros||[]).filter(c=>c.vis>.004).sort((a,b)=>a.pos[2]-b.pos[2]);let mats,Tr,LP=null;
-  const pMao=()=>{gl.useProgram(Pm.p);uMao(Pm,m,mats,Tr,VP,LP);const u=Pm.u;gl.uniform3fv(u.Olho,OL);gl.uniform1f(u.Vis,m.vis);gl.uniform1i(u.Cor,0);gl.uniform1i(u.Rel,1);gl.uniform1i(u.Sb,2);gl.uniform1f(u.Sr,1/1024);
+  const pMao=()=>{gl.useProgram(Pm.p);uMao(Pm,m,mats,Tr,VP,LP);const u=Pm.u;gl.uniform3fv(u.Olho,olho);gl.uniform1f(u.Vis,m.vis);gl.uniform1i(u.Cor,0);gl.uniform1i(u.Rel,1);gl.uniform1i(u.Sb,2);gl.uniform1f(u.Sr,1/1024);
    const b=e.brilho||{p:[0,0,0],c:[0,0,0]};gl.uniform3fv(u.Brilho,b.p);gl.uniform3fv(u.CorB,b.c);
    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tPele);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tRel);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,tSb);
    gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.frontFace(gl.CW);gl.bindVertexArray(vMao);gl.drawElements(gl.TRIANGLES,nt*3,gl.UNSIGNED_SHORT,0);gl.frontFace(gl.CCW);gl.disable(gl.CULL_FACE);gl.disable(gl.DEPTH_TEST)};
@@ -136,9 +139,9 @@ export async function criaCena(cv,{telas=[],leve=false,raiz='',dpMao=.5}={}){
   // a mão numa textura menor, para aparecer torta dentro da beirada dos cristais da frente
   if(temMao&&vs.some(v=>v.junta)){aMao.mede(Math.round(W*dpMao),Math.round(H*dpMao),true);gl.disable(gl.BLEND);gl.bindFramebuffer(gl.FRAMEBUFFER,aMao.f);gl.viewport(0,0,aMao.w,aMao.h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);pMao();gl.bindTexture(gl.TEXTURE_2D,aMao.t);gl.generateMipmap(gl.TEXTURE_2D)}
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);
-  if(e.poeira>.01){gl.useProgram(Pp.p);gl.uniformMatrix4fv(Pp.u.VP,false,VP);gl.uniform1f(Pp.u.t,e.t);gl.uniform1f(Pp.u.rol,e.rol||0);gl.uniform1f(Pp.u.dp,DP);gl.uniform1f(Pp.u.gi,e.gira||0);gl.uniform1f(Pp.u.Vis,e.poeira);gl.bindVertexArray(vPo);gl.drawArrays(gl.POINTS,0,NPo)}
+  if(e.poeira>.01){gl.useProgram(Pp.p);gl.uniformMatrix4fv(Pp.u.VP,false,VPpoeira);gl.uniform1f(Pp.u.t,e.t);gl.uniform1f(Pp.u.rol,e.rol||0);gl.uniform1f(Pp.u.dp,DP);gl.uniform1f(Pp.u.gi,e.gira||0);gl.uniform1f(Pp.u.Vis,e.poeira);gl.bindVertexArray(vPo);gl.drawArrays(gl.POINTS,0,NPo)}
   const vidro=c=>{const u=Pv.u,g=c.g,M=trs([0,0,0],c.rot,1),va=g.va??=malha(g);gl.useProgram(Pv.p);gl.uniformMatrix4fv(u.VP,false,VP);
-   gl.uniformMatrix3fv(u.R,false,[M[0],M[1],M[2],M[4],M[5],M[6],M[8],M[9],M[10]]);gl.uniform3fv(u.Po,c.pos);gl.uniform3fv(u.Olho,OL);gl.uniform1f(u.Es,c.esc);
+   gl.uniformMatrix3fv(u.R,false,[M[0],M[1],M[2],M[4],M[5],M[6],M[8],M[9],M[10]]);gl.uniform3fv(u.Po,c.pos);gl.uniform3fv(u.Olho,olho);gl.uniform1f(u.Es,c.esc);
    const im=c.img!=null&&tTelas[c.img],px=c.esc*H/(2*tn*(OL[2]-c.pos[2]));gl.uniform1f(u.Px,Math.min(1.9*DP,Math.max(.62*DP,px*.0105)));
    gl.uniform4f(u.Im,c.iw||2.95,c.ih||1.897,c.iz??-g.h*.5,im?c.forca??1:0);gl.uniform4fv(u.Uv,c.uv||[1,1,0,0]);gl.uniform1f(u.Vis,c.vis);gl.uniform1f(u.Luz,c.luz??1);gl.uniform1f(u.Escuro,c.escuro??.66);
    const j=c.junta&&temMao;gl.uniform1f(u.Junta,j?dpMao:0);gl.uniform1f(u.Fosco,c.fosco||0);gl.uniform3fv(u.Tq,c.toque||[0,0,0]);gl.uniform1i(u.Mao,0);gl.uniform1i(u.Img,2);

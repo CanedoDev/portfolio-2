@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 /* títulos grandes: as letras dos posts */
 .t{font:400 1em/.8 Morganite,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.004em}
 .t .orn{font-family:Ornamento,Morganite;margin-left:-.02em}
-:is(.t,.giga,#h2p) .ln{display:block;width:max-content;max-width:none;white-space:nowrap;padding:.12em .1em .16em .05em;margin:-.12em -.1em -.16em -.05em;background:var(--deg);-webkit-background-clip:text;background-clip:text;color:transparent}
+:where(.t,.giga,#h2p) .ln{display:block;width:max-content;max-width:none;white-space:nowrap;padding:.12em .1em .16em .05em;margin:-.12em -.1em -.16em -.05em;background:var(--deg);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* fundo: luz em movimento; a imagem parada entra quando não há 3D */
 .vazio{position:fixed;inset:0;z-index:0;background:radial-gradient(75% 75% at 50% 46%,transparent 40%,rgba(17,4,14,.78)),var(--bg) url(img/cortina.webp) 50% 50%/cover no-repeat}
@@ -116,7 +116,7 @@ main,footer{position:relative}
 .vivo .frase{height:260svh}.vivo .frase .palco{position:sticky;top:0;height:100svh;padding:0}
 .antes{display:block;font:400 clamp(24px,2.7vw,44px)/1.1 Clash;color:#F2D3E5;margin-bottom:.9em}
 .giga{display:block;font:400 min(4.65vw,10svh)/1.12 Clash;letter-spacing:-.035em}
-.frase .giga .ln{background:none;color:inherit}
+.frase .giga .ln{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
 .frase .giga .ln+.ln{margin-top:-.02em}
 .frase i{font-style:normal;display:inline-block;padding:.12em .1em .16em .05em;margin:-.12em -.1em -.16em -.05em;background:radial-gradient(circle 22vw at var(--lx,-99vw) var(--ly,0),#fff,rgba(255,255,255,0)) ,var(--deg);-webkit-background-clip:text;background-clip:text;color:transparent}
 .vivo .frase i{opacity:.12}
@@ -135,20 +135,21 @@ main,footer{position:relative}
 .proj .lista,.proj .alvo{display:none}
 
 /* projetos com a mão: ela sobe, gira devagar e as placas passam na frente */
-.gl .proj{height:680svh;padding:0;display:grid}
+.gl .proj{height:925svh;padding:0;display:grid}
 .gl .tras,.gl .frente{grid-area:1/1;position:sticky;top:0;height:100svh;overflow:clip}
 .gl .tras{z-index:1}.gl .frente{z-index:4;pointer-events:none}
 .gl .proj h2{position:absolute;inset:0}
 .gl .proj h2 .ln{position:absolute;opacity:0}.gl .proj .l1{left:var(--gut);top:12svh}.gl .proj .l2{right:var(--gut);bottom:7svh}
 @media(min-width:861px){.gl .proj .l2{left:var(--gut);width:calc(100% - 2*var(--gut) + .17em);display:flex;justify-content:space-between}}
 .gl .tela{display:none}
-.gl .proj article{position:absolute;inset:0;margin:0;display:block;visibility:hidden}
-.gl .proj article.on{visibility:visible}
+.gl .proj article{position:absolute;inset:0;margin:0;display:none;visibility:hidden}
+.gl .proj article.on{display:block;visibility:visible}
 .gl .proj h3{position:absolute;left:var(--gut);top:11svh;font-size:min(20vw,36svh);line-height:.8}
 .gl .proj article:nth-of-type(even){text-align:left}.gl .proj article[data-n="1"] h3{font-size:min(17vw,31svh);line-height:.77}
-.gl .proj h3 .ln{overflow:clip;overflow-clip-margin:.1em;background:none;color:inherit}
+.gl .proj h3 .ln{overflow:clip;clip-path:inset(-.02em -.16em -.02em -.12em);background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;padding:0;margin:0}
 .gl .proj h3 .ln>span{display:inline-block;padding:.12em .1em .16em .05em;margin:-.12em -.1em -.16em -.05em;background:var(--deg);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(112%);transition:transform .55s cubic-bezier(.6,0,.8,.3)}
-.gl .proj .on h3 .ln>span{transform:none;transition:transform .95s cubic-bezier(.16,1,.3,1)}.gl .proj .on h3 .ln+.ln>span{transition-delay:.09s}
+.gl .proj .on h3 .ln>span{transform:none;animation:titulo-projeto .65s cubic-bezier(.16,1,.3,1) both}.gl .proj .on h3 .ln+.ln>span{animation-delay:.075s}
+@keyframes titulo-projeto{from{transform:translateY(118%);opacity:0}to{transform:none;opacity:1}}
 .gl .proj article p{position:absolute;left:var(--gut);bottom:calc(9svh + 90px);width:min(23vw,340px);font-size:clamp(17px,1.3vw,21px);line-height:1.42;color:#F2D3E5}
 .gl .proj article .bt{position:absolute;left:var(--gut);bottom:9svh;visibility:visible;pointer-events:none}.gl .proj article.on .bt{pointer-events:auto}
 .gl .proj article p,.gl .proj article .bt{opacity:0;translate:0 18px;transition:opacity .3s,translate .4s,transform .5s,filter .4s}
@@ -156,7 +157,7 @@ main,footer{position:relative}
 .gl .alvo{display:block;position:absolute;left:0;top:0;clip-path:polygon(10% 14%,70% 0,98% 22%,100% 56%,80% 92%,40% 100%,6% 86%,0 40%);pointer-events:none}.gl .alvo.on{pointer-events:auto}
 .gl .lista{position:absolute;display:flex;right:var(--gut);bottom:5svh;gap:0;pointer-events:auto;opacity:0;transition:opacity .5s;font-weight:500;font-size:15px;color:#F3C3DA}
 .gl .lista.on{opacity:1}.gl .lista:not(.on){visibility:hidden}
-.lista button{padding:16px 20px 10px;min-width:132px;transition:color .3s;text-shadow:0 0 12px #20071C}
+.lista button{padding:16px 20px 10px;min-width:0;transition:color .3s;text-shadow:0 0 12px #20071C}
 .lista button[aria-current],.lista button:hover{color:#fff}
 .lista .conta{position:absolute;left:0;top:-4px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,79,168,.35)}
 
@@ -251,3 +252,13 @@ html{font-size:16.5px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}@view-transition{navigation:none}}
 .js.vivo:not(.pronto):not(.direto) .hero .palco>*,.js.vivo:not(.pronto):not(.direto) .topo{opacity:0}
 .frase .palco,.cta .palco{z-index:3}.cta{z-index:auto}
+
+/* Uma única página de texto por vez. O cristal nomeado mantém sua passagem. */
+::view-transition-old(root){visibility:hidden;animation:none}
+::view-transition-new(root){animation:none}
+.proj article[data-n="2"] h3,.proj article[data-n="3"] h3,.proj article[data-n="4"] h3{font-size:min(15vw,27svh)}
+@media(max-width:860px){
+ .gl .proj article[data-n="2"] h3,.gl .proj article[data-n="3"] h3,.gl .proj article[data-n="4"] h3{font-size:min(24vw,13svh)}
+ .gl .lista{font-size:clamp(10px,2.8vw,14px)}
+ .gl .lista button{min-height:44px}
+}

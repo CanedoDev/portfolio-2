@@ -18,13 +18,14 @@ function medir(){
  B.bt=el.ctaB.offsetWidth/2;B.by=(larga?.64:.73)*H;
  B.lista=el.bts.map(b=>b.offsetLeft+b.offsetWidth/2);
  // luz do fundo em cada trecho da página: [rolagem, cortina, chão]
- const f=R.passos.t+R.passos.h;KS=[[0,.28,.55],[R.frase.t,.4,.35],[R.proj.t-H*.7,.5,.4],[R.proj.t,1,.45],[R.proj.t+5.1*H,1,.4],[R.proj.t+5.9*H,.42,.35],[f-H*1.2,.42,.35],[R.quem.t,.7,.4],[R.quem.t+H,.3,.4],[R.cta.t,.5,.6],[R.pe.t+R.pe.h-H,.15,.3]];
+ const f=R.passos.t+R.passos.h;KS=[[0,.28,.55],[R.frase.t,.4,.35],[R.proj.t-H*.7,.5,.4],[R.proj.t,1,.45],[R.proj.t+7.6*H,1,.4],[R.proj.t+8.4*H,.42,.35],[f-H*1.2,.42,.35],[R.quem.t,.7,.4],[R.quem.t+H,.3,.4],[R.cta.t,.5,.6],[R.pe.t+R.pe.h-H,.15,.3]];
  if(vivo)medePalavras();if(fundo)fundo.tamanho(W,H);if(cena)ajusta()}
 
 /* ───── cena 3D: mão e placas de vidro; fundo de luz ───── */
 let cena=null,fundo=null,M3=null,G=null,DP=1,VW=1,VH=1,L={},carregando=false;
+let cameraY=0;
 const TG=Math.tan(14*Math.PI/180),alt=z=>2*TG*(12-z);
-const px=p=>{const k=H/2/((12-p[2])*TG);return[W/2+p[0]*k,H/2-p[1]*k,k]},mundo=(x,y,z=0)=>{const h=alt(z);return[(x-W/2)/H*h,(H/2-y)/H*h]};
+const px=p=>{const k=H/2/((12-p[2])*TG);return[W/2+p[0]*k,H/2-(p[1]-cameraY)*k,k]},mundo=(x,y,z=0)=>{const h=alt(z);return[(x-W/2)/H*h,(H/2-y)/H*h+cameraY]};
 const leve=()=>!larga||(navigator.deviceMemory||8)<=4;
 function ajusta(){
  cena.tamanho(W,H,DP);[VW,VH]=cena.vista();const w=alt(1.7)*W/H;
@@ -34,7 +35,7 @@ async function liga(){
  if(cena||carregando||!cl.contains('gl'))return;carregando=true;
  try{const f=await import('./fundo.js');fundo=f.criaFundo(el.cf);fundo.tamanho(W,H);el.cf.animate([{opacity:0},{opacity:1}],{duration:1200});
   const[c,m,p]=await Promise.all([import('./cena.js'),import('./mao.js'),import('./pecas.js')]),q=leve()?'-p':'';
-  M3=m;const n=await c.criaCena(el.cv,{telas:[`img/t-bella${q}.webp`,`img/t-kaze${q}.webp`,`img/t-mclog${q}.webp`,'img/enzo.webp','img/c-kaze-m.webp','img/c-bella-m.webp'],leve:leve()});
+  M3=m;const n=await c.criaCena(el.cv,{telas:[`img/t-bella${q}.webp`,`img/t-kaze${q}.webp`,`img/t-mclog${q}.webp`,'img/enzo.webp','img/c-kaze-m.webp','img/c-bella-m.webp','img/cases/matheus-garcia-mini.webp','img/cases/clarify-mini.webp'],leve:leve()});
   G={p:p.projetos(),r:p.retrato(),c:p.cacos(),j:p.alto()};cena=n;
   DP=Math.min(devicePixelRatio||1,leve()?1.4:1.5);ajusta();cl.add('tresd');el.cv.animate([{opacity:0},{opacity:1}],{duration:900});
   el.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();semGL()})
@@ -42,46 +43,60 @@ async function liga(){
 function semGL(){cena=fundo=null;cl.remove('gl','tresd');cl.add('plano');medir()}
 const luzFundo=()=>{let i=0;while(i<KS.length-2&&s>KS[i+1][0])i++;const a=KS[i],b=KS[i+1],t=sv(a[0],b[0],s);return[lp(a[1],b[1],t),lp(a[2],b[2],t)]};
 
-/* projetos: a câmera dá a volta na mão. Os três cristais têm lugar fixo no anel e quem gira é o anel inteiro */
-const CK=[1.6,3,4.4];let ativo=-1,abre=null,giraFundo=0,giraPo=0;
-const VOLTA=[[-.9,-1.05],[.55,-.62],[1.6,0],[3,1],[4.4,2],[5.9,2.85]];
+/* Os cristais descem pela hélice em torno do braço. A câmera acompanha o percurso. */
+const CK=[1.55,2.85,4.15,5.45,6.75];let ativo=-1,abre=null,giraFundo=0,giraPo=0;
+const VOLTA=[[-.9,-.55],[.55,-.38],...CK.map((centro,i)=>[centro,i]),[8.35,4.75]];
+const PASSO_Y=2.8, PASSO_ANGULO=68;
+const TELAS=[0,1,6,2,7];
+const FORMAS=[0,1,2,0,1];
 const chave=(K,x)=>{let i=0;while(i<K.length-2&&x>K[i+1][0])i++;const a=K[i],b=K[i+1];return lp(a[1],b[1],lp(fx(a[0],b[0],x),sv(a[0],b[0],x),.88))};
 // lascas soltas do anel: [peça, ângulo, raio, altura, tamanho, desfoque]
 // o que cada tela mostra no miolo do cristal
-const UVP=[[1.16,1.16,-.165,-.06],[1,1,-.075,.01],[1,1,.0,.0]];
+const UVP=[[1.16,1.16,-.165,-.06],[1,1,-.075,.01],[1,1,0,0],[1,1,0,0],[1,1,0,0]];
 const CC=[[0,78,4.7,1.5,.34,0],[1,140,2.9,-1.5,.3,0],[2,205,4.2,2.1,.42,.2],[1,262,3.1,1.6,.26,0],[0,318,5.6,-1.9,.3,.3],[2,20,3.0,2.0,.2,0]];
 const rad=Math.PI/180;
 function projetos(a,now){
  const t1=sv(-.75,-.05,a),t2=sv(.42,.98,a),o=(t1*(1-t2)).toFixed(3);
  el.l1.style.cssText=`opacity:${o};transform:translate3d(${((1-t1)*-14-t2*22).toFixed(2)}vw,0,0)`;el.l2.style.cssText=`opacity:${o};transform:translate3d(${((1-t1)*14+t2*22).toFixed(2)}vw,0,0)`;
  let n=-1;CK.forEach((c,i)=>{if(Math.abs(a-c)<.5)n=i});if(abre)n=-1;
- if(n!==ativo){ativo=n;el.art.forEach((x,i)=>x.classList.toggle('on',i===n));if(n>=0)el.alvo.href=$('.bt',el.art[n]).href;el.alvo.classList.toggle('on',n>=0)}
- el.lista.classList.toggle('on',a>1&&a<5.05);
- const V=chave(VOLTA,a),u=lim(V,0,2),q=Math.min(1,Math.floor(u));el.conta.style.transform=`translateX(${lp(B.lista[q],B.lista[q+1],u-q)-4.5}px)`;
+ if(n!==ativo){
+  ativo=n;
+  el.art.forEach((art,i)=>{
+   const visivel=i===n;
+   art.classList.toggle('on',visivel);
+   art.inert=!visivel;
+  });
+  if(n>=0)el.alvo.href=$('.bt',el.art[n]).href;
+  el.alvo.classList.toggle('on',n>=0);
+ }
+ el.lista.classList.toggle('on',a>1&&a<7.42);
+ const V=chave(VOLTA,a),u=lim(V,0,CK.length-1),q=Math.min(CK.length-2,Math.floor(u));el.conta.style.transform=`translateX(${lp(B.lista[q],B.lista[q+1],u-q)-4.5}px)`;
  const qual=Math.round(u);el.bts.forEach((b,i)=>i===qual?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
  if(!cena)return null;
  const{POSES:Q,mistura,emOnda,giro}=M3,T=now*.001,vid=[],mx=P.mx,my=P.my;
- const sobe=sv(-.85,.3,a),desce=sv(5.05,5.85,a),abreAnel=sv(.42,1.35,a),fase=-V*120+mx*5;
+ const sobe=sv(-.85,.3,a),desce=sv(7.4,8.3,a),abreAnel=sv(.42,1.28,a),fase=-V*PASSO_ANGULO+mx*5;
+ cameraY=-V*PASSO_Y;
  giraFundo=fase*.0045;giraPo=fase*rad;
  // os dedos levantam um a um na entrada e voltam a respirar a cada volta
  const on=sv(-.25,.95,a)*lp(1,.72+.28*Math.cos((u-Math.round(u))*Math.PI*2),sv(1.2,1.7,a));
  const yb=-(1-sobe)*6.4-desce*6.8;
- const mao={pose:mistura(emOnda(Q.repouso,Q.cascata,on),Q.repouso,.06+.06*Math.sin(T*.8)),rot:giro(my*4+Math.sin(T*.7)*1.2,-28+fase,4+Math.sin(T*.5)),ancora:1,alvo:[L.x,L.my+yb+Math.sin(T*.9)*.03,0],esc:L.m,vis:a>-.86&&a<5.9?1:0};
+ const mao={pose:mistura(emOnda(Q.repouso,Q.cascata,on),Q.repouso,.06+.06*Math.sin(T*.8)),rot:giro(my*4+Math.sin(T*.7)*1.2,-28+Math.sin(V*.8)*25,4+Math.sin(T*.5)),ancora:1,alvo:[L.x,cameraY+L.my+yb-u*.11+Math.sin(T*.9)*.03,0],esc:L.m,vis:a>-.86&&a<8.35?1:0};
  const poe=(th,R,y)=>{const t=th*rad;return[L.x+R*Math.sin(t),y-L.tilt*Math.cos(t)+yb*.55*desce,R*Math.cos(t)]};
- const vA=abreAnel*(1-sv(5.1,5.7,a));
+ const vA=abreAnel*(1-sv(7.38,8.2,a));
  if(vA>.01)CK.forEach((c,k)=>{
-  // ângulo contínuo: a próxima peça vem de trás, pela direita, e a que passou segue pela esquerda
-  let th=L.th+k*120+fase;th=((th+180)%360+360)%360-180;
-  const R=L.R*lp(.35,1,abreAnel),p=poe(th,R,L.y+Math.sin(T*.8+k*2)*.04),f=.5+.5*Math.cos(th*rad),frente=sv(.55,.9,f),yaw=th-L.th*1.18+mx*4;
-  const r=[my*4+3,yaw,Math.sin(T*.4+k*2.1)*1.2-3+k*2.4];let e=L.e*lp(.55,1,abreAnel)*lp(1,.88,1-f),z=vA,x=0;
-  if(abre){x=lim((now-abre.t0)/820);x=x*x*(3-2*x);if(abre.k===k){p[0]*=1-x;p[1]*=1-x;p[2]=lp(p[2],3.4,x);const h=alt(3.4);e=lp(e,Math.max(h*W/H/3.2,h/2),x**1.4);r[0]*=1-x;r[1]*=1-x;r[2]*=1-x}else z*=1-x}
+  // Cada peça tem altura e ângulo fixos. As próximas entram pela diagonal inferior.
+  if(Math.abs(k-V)>1.7)return;
+  const th=L.th+k*PASSO_ANGULO+fase;
+  const R=L.R*lp(.35,1,abreAnel),p=poe(th,R,L.y-k*PASSO_Y+Math.sin(T*.8+k*2)*.04),f=.5+.5*Math.cos(th*rad),frente=sv(.55,.9,f),yaw=th-L.th*1.18+mx*4;
+  const r=[my*4+3,yaw,Math.sin(T*.4+k*2.1)*1.2-3+k*2.4];let e=L.e*lp(.55,1,abreAnel)*lp(1,.88,1-f),z=vA*(1-sv(1.03,1.7,Math.abs(k-V))),x=0;
+  if(abre){x=lim((now-abre.t0)/820);x=x*x*(3-2*x);if(abre.k===k){p[0]*=1-x;p[1]=lp(p[1],cameraY,x);p[2]=lp(p[2],3.4,x);const h=alt(3.4);e=lp(e,Math.max(h*W/H/3.2,h/2),x**1.4);r[0]*=1-x;r[1]*=1-x;r[2]*=1-x}else z*=1-x}
   // ao passar pela esquerda, onde fica o texto, a peça sai de foco
   const esq=sv(-28,-62,th)*(1-sv(-112,-150,th));z*=1-esq*(larga?.82:1);
-  const v={g:G.p[k],pos:p,rot:giro(...r),esc:e,vis:z,img:k,uv:UVP[k],forca:sv(.05,.55,Math.cos(r[1]*rad)),junta:p[2]>=0?1:0,luz:lp(.5,1,frente),fosco:lp(.45,0,frente)};
+  const v={g:G.p[FORMAS[k]],pos:p,rot:giro(...r),esc:e,vis:z,img:TELAS[k],uv:UVP[k],forca:sv(.05,.55,Math.cos(r[1]*rad)),junta:p[2]>=0?1:0,luz:lp(.5,1,frente),fosco:lp(.45,0,frente)};
   if(P.x>=0&&fino&&!abre&&k===ativo){const m=mundo(P.x,P.y,p[2]);v.toque=[(m[0]-p[0])/e,(m[1]-p[1])/e,1]}
   vid.push(v);
   if(k===ativo){const s=px(p),w=7.2*e*s[2]*Math.cos(r[1]*rad),h=4.7*e*s[2];el.alvo.style.cssText=`width:${w|0}px;height:${h|0}px;transform:translate(${(s[0]-w/2)|0}px,${(s[1]-h/2)|0}px) rotate(${(-r[2]).toFixed(1)}deg)`}});
- if(vA>.01&&!abre)CC.forEach(([g,az,R,y,e,f],i)=>{if(!larga&&i>3)return;const th=az+fase,p=poe(th,R*lp(.5,1,abreAnel)*(larga?1:.6),y);
+ if(vA>.01&&!abre)CC.forEach(([g,az,R,y,e,f],i)=>{if(!larga&&i>3)return;const th=az+fase,p=poe(th,R*lp(.5,1,abreAnel)*(larga?1:.6),cameraY+y);
   vid.push({g:G.c[g],pos:p,rot:giro(T*6+i*50,th+T*9+i*80,i*30+T*4),esc:e*(larga?1:.7),vis:vA*.95*(1-.85*sv(-15,-35,at(th))*(1-sv(-105,-125,at(th)))),luz:lp(.6,1,.5+.5*Math.cos(th*rad)),fosco:f})});
  return{mao,vid}}
 
@@ -129,14 +144,15 @@ function quadro(now){
   st.toque.style.transform=`translate(${(-mx*.35).toFixed(2)}vw,${(my*.35).toFixed(2)}vw) scale(${(1-sv(.1,.7,h)*.62).toFixed(3)})`;
   const q=1-sv(.0,.22,h);st.abre.style.opacity=q;st.abre.style.visibility=q<.02?'hidden':'';}}
  if(vivo&&ver('frase')){const f=(s-R.frase.t)/(R.frase.h-H),n=el.i.length;
-  el.i.forEach((x,i)=>{x.style.opacity=lp(.12,1,sv(.06+i/n*.5,.06+i/n*.5+.12,f)).toFixed(3)});
+  el.i.forEach((x,i)=>{const inicio=.06+i/n*.5;x.style.opacity=lp(.12,1,sv(inicio,inicio+.12,f)).toFixed(3)});
   if(fino&&P.x>=0&&P.moveu)el.i.forEach(x=>{const r=x.getBoundingClientRect();x.style.setProperty('--lx',(P.x-r.left|0)+'px');x.style.setProperty('--ly',(P.y-r.top|0)+'px')});
   el.antes.style.opacity=sv(-.28,-.02,f).toFixed(3);el.apoio.style.opacity=sv(.6,.78,f).toFixed(3);el.apoio.style.transform=`translateY(${((1-sv(.6,.82,f))*34).toFixed(1)}px)`;}
  el.cacos.forEach((c,i)=>{if(i>2&&vivo){const f=(s-R.frase.t)/H;if(f>-1.1&&f<2.8)c.style.transform=`translate3d(${(mx*(i%2?2.2:1.2)).toFixed(2)}vw,${((.8-f)*(i%2?26:44)+my*2).toFixed(2)}vh,0) rotate(${(f*(i%2?34:-22)).toFixed(1)}deg)`}else if(vivo&&s<R.hero.h)c.style.transform=`translate3d(${(mx*(1.4+i)).toFixed(2)}vw,${(my*(1.2+i)-s/H*(24+i*16)).toFixed(2)}vh,0)`});
 
- let e=null,mao=null;
- if(cl.contains('gl')&&(a>-1.1&&a<6||ativo>=0||el.lista.classList.contains('on'))){e=projetos(a,now);
-  if(e&&a>-1.1&&a<6){mao=e.mao;vid.push(...e.vid)}}
+ let e=null,mao=null;cameraY=0;
+ if(cl.contains('gl')&&(a>-1.1&&a<8.45||ativo>=0||el.lista.classList.contains('on'))){e=projetos(a,now);
+  if(e&&a>-1.1&&a<8.45){mao=e.mao;vid.push(...e.vid)}else cameraY=0}
+ if(a>=8.45){giraFundo=-4.75*PASSO_ANGULO*.0045;giraPo=-4.75*PASSO_ANGULO*rad}else if(a<=-1.1){giraFundo=0;giraPo=0}
  if(vivo&&b>-.6&&b<4.2)vid.push(...palavras(b,now));
 
  if(ver('quem')){const r=el.retrato.getBoundingClientRect(),d=(r.top+r.height/2-H/2)/H,ch=1-sv(.06,.8,d);
@@ -159,10 +175,10 @@ function quadro(now){
  // desenho só do que aparece; metade dos quadros quando nada se mexe
  quadros++;P.ax=P.x;P.ay=P.y;P.moveu=false;
  if(document.hidden||cl.contains('menu-on'))return;
- const mex=now-P.t<900||Math.abs(sY-s)>.5||mao||abre,K=[...luzFundo(),giraFundo,now*.001];
+ const mex=now-P.t<900||Math.abs(sY-s)>.5||mao||abre,queda=lim(a-.75,0,7.2),K=[...luzFundo(),giraFundo,now*.001+queda*1.8];
  if(fundo&&quadros%2===0)fundo.quadro(K,[P.mx*.5+.5,.5-P.my*.5,P.on&&fino?1:0]);
  if(cena&&(mex||quadros%2===0)){
-  cena.quadro({mao,vidros:vid,t:now*.001,rol:s/H*.6,gira:giraPo,poeira:1});
+  cena.quadro({mao,vidros:vid,t:now*.001,rol:s/H*.6+queda*1.75,gira:giraPo,poeira:1,cameraY});
   if(mex&&dt>0){somaT+=dt;if(++lento===50){const m=somaT/50;if(m>.024&&DP>.8){DP=Math.max(.8,DP*.82);ajusta()}lento=0;somaT=0}}}}
 
 /* ───── ponteiro, cliques e teclado ───── */
@@ -172,7 +188,7 @@ addEventListener('resize',()=>{clearTimeout(medir.t);medir.t=setTimeout(medir,12
 const suave=vivo?'smooth':'auto';
 el.bts.forEach((b,k)=>b.addEventListener('click',()=>scrollTo({top:R.proj.t+CK[k]*H,behavior:suave})));
 el.art.forEach((x,k)=>$('.bt',x).addEventListener('focus',e=>{if(cena&&ativo!==k&&e.target.matches(':focus-visible'))requestAnimationFrame(()=>scrollTo(0,R.proj.t+CK[k]*H))}));
-const vai=(e,k,href)=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button||!cena||abre)return;e.preventDefault();abre={k,t0:performance.now(),href};el.art.forEach(x=>x.classList.remove('on'));try{sessionStorage.zoom='1'}catch(x){}setTimeout(()=>location.href=href,700)};
+const vai=(e,k,href)=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||!cena||abre||k<0)return;e.preventDefault();abre={k,t0:performance.now(),href};el.art.forEach(x=>x.classList.remove('on'));try{sessionStorage.zoom='1'}catch(x){}setTimeout(()=>location.href=href,700)};
 el.alvo.addEventListener('click',e=>vai(e,ativo,el.alvo.href));el.art.forEach((x,k)=>$('.bt',x).addEventListener('click',e=>vai(e,k,e.currentTarget.href)));
 addEventListener('pageshow',e=>{if(e.persisted){abre=null;ativo=-2}});
 el.toque.addEventListener('click',()=>faisca());
@@ -192,7 +208,7 @@ function entrada(){
  setTimeout(faisca,1080)}
 async function comeca(){
  el.boot=1;if(vivo)partePalavras();medir();requestAnimationFrame(quadro);
- if(cl.contains('direto')){cl.add('pronto');await document.fonts.ready;medir();el.i.forEach(x=>x);liga();if(location.hash.length>1){const x=$(location.hash);x&&x.scrollIntoView()}}
+ if(cl.contains('direto')){cl.add('pronto');await document.fonts.ready;medir();liga();if(location.hash.length>1){const x=$(location.hash);x&&x.scrollIntoView()}}
  else{el.boot=0;const c=$('#conta'),t0=performance.now(),fim=[document.fonts.ready,...$$('.hero .braco img').map(i=>i.decode().catch(()=>{}))];let ok=0;fim.forEach(p=>p.then(()=>ok++));
   await new Promise(r=>{const f=n=>{const t=(n-t0)/1000,alvo=Math.min(fx(0,.95,t),t>3.2?1:.25+.75*ok/fim.length);el.boot+=(alvo-el.boot)*.16;if(alvo>=1&&el.boot>.985)el.boot=1;c.textContent=Math.round(el.boot*100);el.boot<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
   medir();entrada();setTimeout(liga,700)}

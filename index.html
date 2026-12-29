@@ -9,14 +9,13 @@
 <link rel="icon" type="image/png" href="img/icone.png">
 <link rel="preload" href="fontes/morganite.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/clash-medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?6">
+<link rel="stylesheet" href="estilo.css?8">
 <script>
 (function(h){var m=matchMedia('(prefers-reduced-motion:reduce)').matches,g=0;
 try{g=!m&&!!document.createElement('canvas').getContext('webgl2')}catch(e){}
 h.className='js'+(m?' calmo':' vivo')+(g?' gl':' plano');
 try{if(m||sessionStorage.visto||location.hash.length>1)h.className+=' direto'}catch(e){}})(document.documentElement)
 </script>
-<link rel="stylesheet" href="colecao.css">
 </head>
 <body>
 <a class="pula" href="#projetos">Pular para os projetos</a>
@@ -36,13 +35,13 @@ try{if(m||sessionStorage.visto||location.hash.length>1)h.className+=' direto'}ca
   <div class="mc">
     <ul class="mg">
       <li><a class="t" href="#inicio" data-img="img/humano-p.webp?3" data-r="900/402">Iníci<span class="orn">o</span></a></li>
-      <li><a class="t" href="#todos-projetos" data-img="img/v-kaze-p.webp" data-r="750/469">Proj<span class="orn">e</span>tos</a></li>
+      <li><a class="t" href="projetos.html" data-img="img/v-kaze-p.webp" data-r="750/469">Proj<span class="orn">e</span>tos</a></li>
       <li><a class="t" href="#caminho" data-img="img/v-alto.webp" data-r="520/979">O que eu faç<span class="orn">o</span></a></li>
       <li><a class="t" href="#quem" data-img="img/v-canedo-p.webp" data-r="500/630">Qu<span class="orn">e</span>m faz</a></li>
       <li><a class="t" href="#conversar" data-img="img/humano-p.webp?3" data-r="900/402">Convers<span class="orn">a</span>r</a></li>
     </ul>
     <div class="ml">
-      <ul><li><a href="projetos/la-bella.html" data-img="img/v-bella-p.webp" data-r="750/476">La Bella</a></li><li><a href="projetos/kaze-no-tare.html" data-img="img/v-kaze-p.webp" data-r="750/469">Kaze no Tare</a></li><li><a href="projetos/mclog.html" data-img="img/v-mclog-p.webp" data-r="750/458">MCLog</a></li></ul>
+      <ul><li><a href="projetos/la-bella.html" data-img="img/v-bella-p.webp" data-r="750/476">La Bella</a></li><li><a href="projetos/kaze-no-tare.html" data-img="img/v-kaze-p.webp" data-r="750/469">Kaze no Tare</a></li><li><a href="projetos/matheus-garcia.html" data-img="img/cases/matheus-garcia-mini.webp" data-r="640/400">Matheus Garcia</a></li><li><a href="projetos/mclog.html" data-img="img/v-mclog-p.webp" data-r="750/458">ERP MCLog</a></li><li><a href="projetos/clarify.html" data-img="img/cases/clarify-mini.webp" data-r="640/400">Clarify</a></li></ul>
       <ul><li><a href="https://wa.me/5524988100625?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Canedo%20Web%20Studio" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/canedo_webstudio/" target="_blank" rel="noopener">Instagram</a></li><li><a href="mailto:canedodeveloper@gmail.com">canedodeveloper@gmail.com</a></li></ul>
     </div>
   </div>
@@ -94,32 +93,25 @@ try{if(m||sessionStorage.visto||location.hash.length>1)h.className+=' direto'}ca
       <a class="bt" href="projetos/kaze-no-tare.html"><span>Ver case<span class="so-leitor">: Kaze no Tare</span></span></a>
     </article>
     <article data-n="2">
-      <h3 class="t"><span class="ln"><span>MCLo<span class="orn">g</span></span></span></h3>
+      <h3 class="t"><span class="ln"><span>Matheus</span></span> <span class="ln"><span>Garci<span class="orn">a</span></span></span></h3>
+      <img class="tela" src="img/cases/matheus-garcia-1.webp" width="960" height="600" loading="lazy" alt="Tela do projeto Matheus Garcia">
+      <p>Portfólio autoral para fotógrafo esportivo, com narrativa visual e caminho direto para agendamento.</p>
+      <a class="bt" href="projetos/matheus-garcia.html"><span>Ver case<span class="so-leitor">: Matheus Garcia</span></span></a>
+    </article>
+    <article data-n="3">
+      <h3 class="t"><span class="ln"><span>ERP MCLo<span class="orn">g</span></span></span></h3>
       <img class="tela" src="img/v-mclog.webp" srcset="img/v-mclog-p.webp 750w,img/v-mclog.webp 1500w" sizes="(max-width:800px) 92vw,1000px" width="1500" height="916" loading="lazy" alt="Painel principal do sistema MCLog">
       <p>Visibilidade para acompanhar propostas, entregas e recebimentos numa operação logística.</p>
       <a class="bt" href="projetos/mclog.html"><span>Ver case<span class="so-leitor">: MCLog</span></span></a>
     </article>
-    <div class="lista" role="group" aria-label="Escolher projeto"><span class="conta" aria-hidden="true"></span><button type="button" data-ir="0">La Bella</button><button type="button" data-ir="1">Kaze no Tare</button><button type="button" data-ir="2">MCLog</button></div>
+    <article data-n="4">
+      <h3 class="t"><span class="ln"><span>Clarif<span class="orn">y</span></span></span></h3>
+      <img class="tela" src="img/cases/clarify-1.webp" width="960" height="600" loading="lazy" alt="Tela do projeto Clarify">
+      <p>Landing page de posicionamento para explicar como a Clarify diagnostica gargalos em produtos digitais.</p>
+      <a class="bt" href="projetos/clarify.html"><span>Ver case<span class="so-leitor">: Clarify</span></span></a>
+    </article>
+    <div class="lista" role="group" aria-label="Escolher projeto"><span class="conta" aria-hidden="true"></span><button type="button" data-ir="0">La Bella</button><button type="button" data-ir="1">Kaze no Tare</button><button type="button" data-ir="2">Matheus Garcia</button><button type="button" data-ir="3">ERP MCLog</button><button type="button" data-ir="4">Clarify</button></div>
   </div>
-</section>
-
-<section id="todos-projetos" class="colecao" aria-labelledby="titulo-colecao">
-  <h2 id="titulo-colecao">Todos os projetos</h2>
-  <ul class="obra-lista">
-      <li><a href="projetos/la-bella.html"><img src="img/v-bella-p.webp" width="750" height="476" alt="" loading="lazy"><span class="obra-nome">La Bella</span><span class="obra-tipo">Posicionamento local e delivery</span></a></li>
-      <li><a href="projetos/kaze-no-tare.html"><img src="img/v-kaze-p.webp" width="750" height="469" alt="" loading="lazy"><span class="obra-nome">Kaze no Tare</span><span class="obra-tipo">Experiência editorial e reservas</span></a></li>
-      <li><a href="projetos/mclog.html"><img src="img/v-mclog-p.webp" width="750" height="458" alt="" loading="lazy"><span class="obra-nome">MCLog</span><span class="obra-tipo">Gestão e logística</span></a></li>
-      <li><a href="projetos/matheus-garcia.html"><img src="img/cases/matheus-garcia-mini.webp" width="640" height="400" alt="" loading="lazy"><span class="obra-nome">Matheus Garcia</span><span class="obra-tipo">Portfólio &amp; Narrativa Visual</span></a></li>
-      <li><a href="projetos/clarify.html"><img src="img/cases/clarify-mini.webp" width="640" height="400" alt="" loading="lazy"><span class="obra-nome">Clarify</span><span class="obra-tipo">Landing Page &amp; SaaS</span></a></li>
-      <li><a href="projetos/erp-canedo.html"><img src="img/cases/erp-canedo-mini.webp" width="337" height="450" alt="" loading="lazy"><span class="obra-nome">ERP Canedo</span><span class="obra-tipo">ERP, CRM &amp; Automação Comercial</span></a></li>
-      <li><a href="projetos/ecommerce.html"><img src="img/cases/ecommerce-mini.webp" width="640" height="391" alt="" loading="lazy"><span class="obra-nome">Air Jordan</span><span class="obra-tipo">E-commerce &amp; Direção Visual</span></a></li>
-      <li><a href="projetos/grelha.html"><img src="img/cases/grelha-mini.webp" width="640" height="363" alt="" loading="lazy"><span class="obra-nome">Grelha Urbana</span><span class="obra-tipo">Gastronomia &amp; Delivery</span></a></li>
-      <li><a href="projetos/foodops.html"><img src="img/cases/foodops-mini.webp" width="337" height="450" alt="" loading="lazy"><span class="obra-nome">FoodOps</span><span class="obra-tipo">Em breve · Delivery e gestão</span></a></li>
-      <li><a href="projetos/prime.html"><img src="img/cases/prime-mini.webp" width="640" height="400" alt="" loading="lazy"><span class="obra-nome">Prime Solutions</span><span class="obra-tipo">Landing Page Corporativa</span></a></li>
-      <li><a href="projetos/hidromel.html"><img src="img/cases/hidromel-mini.webp" width="576" height="324" alt="" loading="lazy"><span class="obra-nome">Skal Hidromel</span><span class="obra-tipo">Vitrine Interativa &amp; Produto</span></a></li>
-      <li><a href="projetos/engelux.html"><img src="img/cases/engelux-mini.webp" width="640" height="346" alt="" loading="lazy"><span class="obra-nome">Engelux Engenharia</span><span class="obra-tipo">Site Institucional Multipágina</span></a></li>
-      <li><a href="projetos/tempus.html"><img src="img/cases/tempus-mini.webp" width="103" height="450" alt="" loading="lazy"><span class="obra-nome">Tempus</span><span class="obra-tipo">E-commerce de Luxo &amp; UI Design</span></a></li>
-  </ul>
 </section>
 
 <section class="passos" id="caminho" aria-labelledby="h2l">
@@ -161,7 +153,7 @@ try{if(m||sessionStorage.visto||location.hash.length>1)h.className+=' direto'}ca
   <div class="linhas">
     <a class="email" href="mailto:canedodeveloper@gmail.com">canedodeveloper<wbr>@gmail.com</a>
     <p>Estratégia para fortalecer seu posicionamento e converter mais clientes ao longo da jornada.</p>
-    <ul><li><a href="#todos-projetos">Projetos</a></li><li><a href="#caminho">O que eu faço</a></li><li><a href="#quem">Quem faz</a></li></ul>
+    <ul><li><a href="projetos.html">Projetos</a></li><li><a href="#caminho">O que eu faço</a></li><li><a href="#quem">Quem faz</a></li></ul>
     <ul><li><a href="https://wa.me/5524988100625?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Canedo%20Web%20Studio" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/canedo_webstudio/" target="_blank" rel="noopener">Instagram</a></li></ul>
   </div>
   <div class="nome" role="img" aria-label="Canedo">
@@ -170,6 +162,6 @@ try{if(m||sessionStorage.visto||location.hash.length>1)h.className+=' direto'}ca
   </div>
   <div class="fim"><span>© 2026 Canedo Web Studio</span><a href="#inicio">Voltar ao topo</a></div>
 </footer>
-<script type="module" src="js/site.js?4" onerror="document.documentElement.className='js calmo plano direto pronto'"></script>
+<script type="module" src="js/site.js?5" onerror="document.documentElement.className='js calmo plano direto pronto'"></script>
 </body>
 </html>
