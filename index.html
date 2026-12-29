@@ -16,6 +16,7 @@ try{g=!m&&!!document.createElement('canvas').getContext('webgl2')}catch(e){}
 h.className='js'+(m?' calmo':' vivo')+(g?' gl':' plano');
 try{if(m||sessionStorage.visto||location.hash.length>1)h.className+=' direto'}catch(e){}})(document.documentElement)
 </script>
+<link rel="stylesheet" href="colecao.css">
 </head>
 <body>
 <a class="pula" href="#projetos">Pular para os projetos</a>
@@ -35,7 +36,7 @@ try{if(m||sessionStorage.visto||location.hash.length>1)h.className+=' direto'}ca
   <div class="mc">
     <ul class="mg">
       <li><a class="t" href="#inicio" data-img="img/humano-p.webp?3" data-r="900/402">Iníci<span class="orn">o</span></a></li>
-      <li><a class="t" href="#projetos" data-img="img/v-kaze-p.webp" data-r="750/469">Proj<span class="orn">e</span>tos</a></li>
+      <li><a class="t" href="#todos-projetos" data-img="img/v-kaze-p.webp" data-r="750/469">Proj<span class="orn">e</span>tos</a></li>
       <li><a class="t" href="#caminho" data-img="img/v-alto.webp" data-r="520/979">O que eu faç<span class="orn">o</span></a></li>
       <li><a class="t" href="#quem" data-img="img/v-canedo-p.webp" data-r="500/630">Qu<span class="orn">e</span>m faz</a></li>
       <li><a class="t" href="#conversar" data-img="img/humano-p.webp?3" data-r="900/402">Convers<span class="orn">a</span>r</a></li>
@@ -102,6 +103,25 @@ try{if(m||sessionStorage.visto||location.hash.length>1)h.className+=' direto'}ca
   </div>
 </section>
 
+<section id="todos-projetos" class="colecao" aria-labelledby="titulo-colecao">
+  <h2 id="titulo-colecao">Todos os projetos</h2>
+  <ul class="obra-lista">
+      <li><a href="projetos/la-bella.html"><img src="img/v-bella-p.webp" width="750" height="476" alt="" loading="lazy"><span class="obra-nome">La Bella</span><span class="obra-tipo">Posicionamento local e delivery</span></a></li>
+      <li><a href="projetos/kaze-no-tare.html"><img src="img/v-kaze-p.webp" width="750" height="469" alt="" loading="lazy"><span class="obra-nome">Kaze no Tare</span><span class="obra-tipo">Experiência editorial e reservas</span></a></li>
+      <li><a href="projetos/mclog.html"><img src="img/v-mclog-p.webp" width="750" height="458" alt="" loading="lazy"><span class="obra-nome">MCLog</span><span class="obra-tipo">Gestão e logística</span></a></li>
+      <li><a href="projetos/matheus-garcia.html"><img src="img/cases/matheus-garcia-mini.webp" width="640" height="400" alt="" loading="lazy"><span class="obra-nome">Matheus Garcia</span><span class="obra-tipo">Portfólio &amp; Narrativa Visual</span></a></li>
+      <li><a href="projetos/clarify.html"><img src="img/cases/clarify-mini.webp" width="640" height="400" alt="" loading="lazy"><span class="obra-nome">Clarify</span><span class="obra-tipo">Landing Page &amp; SaaS</span></a></li>
+      <li><a href="projetos/erp-canedo.html"><img src="img/cases/erp-canedo-mini.webp" width="337" height="450" alt="" loading="lazy"><span class="obra-nome">ERP Canedo</span><span class="obra-tipo">ERP, CRM &amp; Automação Comercial</span></a></li>
+      <li><a href="projetos/ecommerce.html"><img src="img/cases/ecommerce-mini.webp" width="640" height="391" alt="" loading="lazy"><span class="obra-nome">Air Jordan</span><span class="obra-tipo">E-commerce &amp; Direção Visual</span></a></li>
+      <li><a href="projetos/grelha.html"><img src="img/cases/grelha-mini.webp" width="640" height="363" alt="" loading="lazy"><span class="obra-nome">Grelha Urbana</span><span class="obra-tipo">Gastronomia &amp; Delivery</span></a></li>
+      <li><a href="projetos/foodops.html"><img src="img/cases/foodops-mini.webp" width="337" height="450" alt="" loading="lazy"><span class="obra-nome">FoodOps</span><span class="obra-tipo">Em breve · Delivery e gestão</span></a></li>
+      <li><a href="projetos/prime.html"><img src="img/cases/prime-mini.webp" width="640" height="400" alt="" loading="lazy"><span class="obra-nome">Prime Solutions</span><span class="obra-tipo">Landing Page Corporativa</span></a></li>
+      <li><a href="projetos/hidromel.html"><img src="img/cases/hidromel-mini.webp" width="576" height="324" alt="" loading="lazy"><span class="obra-nome">Skal Hidromel</span><span class="obra-tipo">Vitrine Interativa &amp; Produto</span></a></li>
+      <li><a href="projetos/engelux.html"><img src="img/cases/engelux-mini.webp" width="640" height="346" alt="" loading="lazy"><span class="obra-nome">Engelux Engenharia</span><span class="obra-tipo">Site Institucional Multipágina</span></a></li>
+      <li><a href="projetos/tempus.html"><img src="img/cases/tempus-mini.webp" width="103" height="450" alt="" loading="lazy"><span class="obra-nome">Tempus</span><span class="obra-tipo">E-commerce de Luxo &amp; UI Design</span></a></li>
+  </ul>
+</section>
+
 <section class="passos" id="caminho" aria-labelledby="h2l">
   <div class="palco">
     <h2 id="h2l">Construo sites e sistemas</h2>
@@ -141,7 +161,7 @@ try{if(m||sessionStorage.visto||location.hash.length>1)h.className+=' direto'}ca
   <div class="linhas">
     <a class="email" href="mailto:canedodeveloper@gmail.com">canedodeveloper<wbr>@gmail.com</a>
     <p>Estratégia para fortalecer seu posicionamento e converter mais clientes ao longo da jornada.</p>
-    <ul><li><a href="#projetos">Projetos</a></li><li><a href="#caminho">O que eu faço</a></li><li><a href="#quem">Quem faz</a></li></ul>
+    <ul><li><a href="#todos-projetos">Projetos</a></li><li><a href="#caminho">O que eu faço</a></li><li><a href="#quem">Quem faz</a></li></ul>
     <ul><li><a href="https://wa.me/5524988100625?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Canedo%20Web%20Studio" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/canedo_webstudio/" target="_blank" rel="noopener">Instagram</a></li></ul>
   </div>
   <div class="nome" role="img" aria-label="Canedo">

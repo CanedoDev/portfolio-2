@@ -1,0 +1,24 @@
+/* Catálogo e composição dos cases da v4. A cena do portfólio usa a folha original. */
+.colecao{position:relative;z-index:2;padding:clamp(76px,15svh,160px) var(--gut);scroll-margin-top:var(--nav)}
+.colecao h2{margin:0 0 .65em;color:#F4C9E3;font:400 clamp(40px,7.5vw,116px)/.95 Clash}
+.obra-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,6vw,104px) clamp(18px,3vw,54px)}
+.obra-lista a{display:grid;gap:.42rem}
+.obra-lista img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#32102b;border-radius:.5rem;transition:filter .3s}
+.obra-lista a:hover img,.obra-lista a:focus-visible img{filter:brightness(1.16)}
+.obra-nome{margin-top:.4rem;color:#F4C9E3;font:400 clamp(21px,2.7vw,46px)/1 Clash}
+.obra-tipo{color:#E3BFD5;font-size:clamp(14px,1.15vw,18px)}
+.capa-v4 h1{font-size:clamp(60px,15vw,235px);position:relative;z-index:2}
+.capa-v4 h1 .ln,.prox-v4 .t .ln{display:block}
+.capa-v4 .peca{width:min(76%,1120px);margin:4svh auto 0}
+.capa-v4 .peca img{display:block;max-height:78svh;object-fit:contain}
+.capa-v4 .ficha{position:static;margin:4svh 0 0 auto;width:min(100%,470px)}
+.desafio-v4 h2{font-size:clamp(64px,12vw,190px)}
+.obra-copy{display:grid;gap:1em;font-size:clamp(19px,2vw,31px);line-height:1.35;max-width:36em;margin:5svh 0 0 auto;color:#F4C9E3}
+.obra-galeria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;padding:0 var(--gut) 8svh;align-items:start}
+.obra-quadro{margin:0;background:#32102b;border-radius:.5rem;overflow:hidden}
+.obra-quadro img{display:block;width:100%;height:auto}
+.prox-v4 .t{font-size:clamp(58px,12vw,185px)}
+.prox-v4 .peca img{display:block;max-height:53svh;object-fit:contain}
+@media(max-width:860px){.obra-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.capa-v4 .peca{width:100%;margin:4svh 0 0}.capa-v4 .peca img{max-height:62svh}.prox-v4 .t{margin-bottom:0}}
+@media(max-width:490px){.obra-lista,.obra-galeria{grid-template-columns:1fr}.obra-lista{gap:2rem}.obra-galeria{gap:1.5rem}}
+@media(prefers-reduced-motion:reduce){.obra-lista img{transition:none}}
