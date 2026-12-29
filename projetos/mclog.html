@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MCLog | Projeto de Canedo</title>
+<meta name="description" content="Visibilidade para acompanhar propostas, entregas e recebimentos numa operação logística.">
+<meta name="theme-color" content="#22071A">
+<link rel="icon" type="image/png" href="../img/icone.png">
+<link rel="preload" href="../fontes/morganite.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css?6"><link rel="stylesheet" href="../caso.css">
+<script>document.documentElement.className='js pronto direto'+(matchMedia('(prefers-reduced-motion:reduce)').matches?' calmo':' vivo')</script>
+</head>
+<body>
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+<div class="vazio" aria-hidden="true"></div>
+<canvas id="fundo" aria-hidden="true"></canvas>
+<div class="grao" aria-hidden="true"></div>
+<header class="topo">
+  <a class="marca" href="../index.html#inicio" aria-label="canedo, voltar ao início">canedo</a>
+  <nav aria-label="Principal"><a class="chama" href="../index.html#conversar"><span>Conversar</span></a><button class="bm" type="button" aria-expanded="false" aria-controls="menu"><span class="rot"><span>Menu</span><span aria-hidden="true">Fechar</span></span><i class="tr" aria-hidden="true"></i></button></nav>
+</header>
+<nav class="menu" id="menu" aria-label="Menu completo" hidden>
+  <i class="fm"></i><i class="fm"></i><i class="fm"></i>
+  <div class="mc">
+    <ul class="mg">
+      <li><a class="t" href="../index.html#inicio" data-img="../img/humano-p.webp?3" data-r="900/402">Iníci<span class="orn">o</span></a></li>
+      <li><a class="t" href="../index.html#projetos" data-img="../img/v-kaze-p.webp" data-r="750/469">Proj<span class="orn">e</span>tos</a></li>
+      <li><a class="t" href="../index.html#caminho" data-img="../img/v-alto.webp" data-r="520/979">O que eu faç<span class="orn">o</span></a></li>
+      <li><a class="t" href="../index.html#quem" data-img="../img/v-canedo-p.webp" data-r="500/630">Qu<span class="orn">e</span>m faz</a></li>
+      <li><a class="t" href="../index.html#conversar" data-img="../img/humano-p.webp?3" data-r="900/402">Convers<span class="orn">a</span>r</a></li>
+    </ul>
+    <div class="ml">
+      <ul><li><a href="../projetos/la-bella.html" data-img="../img/v-bella-p.webp" data-r="750/476">La Bella</a></li><li><a href="../projetos/kaze-no-tare.html" data-img="../img/v-kaze-p.webp" data-r="750/469">Kaze no Tare</a></li><li><a href="../projetos/mclog.html" data-img="../img/v-mclog-p.webp" data-r="750/458">MCLog</a></li></ul>
+      <ul><li><a href="https://wa.me/5524988100625?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Canedo%20Web%20Studio" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.instagram.com/canedo_webstudio/" target="_blank" rel="noopener">Instagram</a></li><li><a href="mailto:canedodeveloper@gmail.com">canedodeveloper@gmail.com</a></li></ul>
+    </div>
+  </div>
+  <img class="mv" alt="" aria-hidden="true" width="750" height="469">
+</nav>
+<main class="caso" id="conteudo">
+<section class="capa" id="mclog" style="--f:30vw;--fm:45vw">
+  <h1 class="t"><span class="ln">MCLo<span class="orn">g</span></span></h1>
+  <div class="peca"><img src="../img/v-mclog.webp" srcset="../img/v-mclog-p.webp 750w, ../img/v-mclog.webp 1500w" sizes="(max-width:860px) 100vw, min(94vw,150svh)" width="1500" height="916" alt="Painel principal do sistema MCLog" fetchpriority=high></div>
+  <div class="ficha"><p>Visibilidade para acompanhar propostas, entregas e recebimentos numa operação logística.</p><dl><dt>Negócio</dt><dd>Transporte e consultoria logística</dd><dt>Entrega</dt><dd>Sistema de gestão completo</dd><dt>Feito com</dt><dd>React, Node.js, Express, Prisma e PostgreSQL</dd></dl></div>
+</section>
+<section class="desafio" aria-labelledby="d">
+  <h2 class="t" id="d"><span class="ln">O desafi<span class="orn">o</span></span></h2>
+  <p class="fala">Dar à equipe visibilidade do que foi vendido, do que está em execução e do que falta receber, para tomar decisões com os mesmos dados.</p>
+  <ul class="feitos"><li><h3>Operação</h3><p>Viagens, ordens de transporte, armazém e custódia no mesmo lugar.</p></li><li><h3>Comercial</h3><p>Clientes, contratos e propostas seguem o mesmo fluxo da operação.</p></li><li><h3>Financeiro</h3><p>Contas a pagar e a receber, com o saldo à vista.</p></li></ul>
+</section>
+<section class="telas" aria-label="Telas do projeto">
+  <div class="quadro g" style="--r:1458/811"><span><img src="../img/c-mclog-caixa.webp" width="1458" height="811" alt="Tela de financeiro e caixa do MCLog" loading="lazy"></span></div>
+  <div class="quadro g2" style="--r:1328/560"><span><img src="../img/c-mclog-lista.webp" width="1328" height="560" alt="Lista de ordens de transporte do MCLog" loading="lazy"></span></div>
+  <p class="nota">As telas mostram dados fictícios. O repositório traz instruções para rodar a demonstração localmente.</p>
+  <a class="bt" href="https://github.com/CanedoDev/mclog-erp" target="_blank" rel="noopener"><span>Ver repositório do MCLog</span></a>
+</section>
+<a class="prox" href="la-bella.html" style="--f:27vw;--fm:41vw"><small>Próximo projeto</small><span class="t"><span class="ln">La Bell<span class="orn">a</span></span></span><div class="peca"><img src="../img/v-bella.webp" srcset="../img/v-bella-p.webp 750w, ../img/v-bella.webp 1500w" sizes="(max-width:860px) 100vw, min(94vw,150svh)" width="1500" height="952" alt="" loading=lazy></div></a>
+</main>
+<footer class="rodape"><a class="assina" href="../index.html#inicio" aria-label="canedo, página inicial">canedo</a><span><a href="../index.html#projetos">Todos os projetos</a><a href="https://wa.me/5524988100625?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20da%20Canedo%20Web%20Studio" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/canedo_webstudio/" target="_blank" rel="noopener">Instagram</a></span></footer>
+<script type="module" src="../js/menu.js"></script>
+<script type="module" src="../js/caso.js"></script>
+</body>
+</html>
