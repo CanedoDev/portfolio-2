@@ -1,5 +1,5 @@
 ﻿// Páginas dos projetos: entrada, rolagem e passagem para o próximo.
-import'./botoes.js';import'./suave.js';
+import'./botoes.js';import'./suave.js?7';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],lim=(x,a=0,b=1)=>x<a?a:x>b?b:x;
 const vivo=document.documentElement.classList.contains('vivo'),ez='cubic-bezier(.16,1,.3,1)',topo=$('.topo'),q=$('.capa .peca');
 let ant=scrollY;
@@ -27,7 +27,7 @@ addEventListener('pageshow',e=>{if(e.persisted){q.style.viewTransitionName='';$(
 // fundo de luz em movimento, igual ao da página inicial; o cristal acompanha o ponteiro
 const cv=$('#fundo'),P={x:.5,y:.5,sx:.5,sy:.5,on:0};
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;P.x=e.clientX/innerWidth;P.y=1-e.clientY/innerHeight;P.on=1},{passive:true});
-import('./fundo.js?6').then(({criaFundo})=>{
+import('./fundo.js?7').then(({criaFundo})=>{
  const f=criaFundo(cv),r=document.documentElement;let n=0,lx=9,ly=9;f.tamanho(innerWidth,innerHeight);r.classList.add('gl');
  const luz=()=>{const u=lim(scrollY/Math.max(1,document.body.scrollHeight-innerHeight)),v=Math.abs(u*2-1);return[.30+.42*v*v,.30+.34*v]};
  const pinta=t=>{P.sx+=(P.x-P.sx)*.07;P.sy+=(P.y-P.sy)*.07;f.quadro([...luz(),0,t],[P.sx,P.sy,P.on])};

@@ -1,0 +1,55 @@
+/* Abertura da v7. O canvas existente permanece visível sob o diálogo. */
+html.em-toque,html.js.vivo:not(.direto):not(.pronto){overflow:hidden;scrollbar-gutter:stable}
+dialog.entrada-toque,dialog.entrada-toque::backdrop{background:transparent}
+dialog.entrada-toque{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#fff;overflow:hidden}
+.et-cena{position:absolute;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.et-robo{position:absolute;width:min(86vw,65svh);left:var(--et-x);top:var(--et-y);transform:translateY(-55.6%);pointer-events:none}
+.et-alvo,.et-anel{position:absolute;left:var(--et-x);top:var(--et-y);transform:translate(-50%,-50%);width:86px;height:86px;pointer-events:none}
+.et-alvo{border-radius:50%;background:radial-gradient(circle,#fff 1%,#ffabd7 5%,#f334a66b 20%,transparent 70%);box-shadow:0 0 28px #ff389842,inset 0 0 13px #ff37ac4d}
+.et-alvo:before,.et-alvo:after{content:"";position:absolute;inset:0;border:1px solid #ff91cf8a;border-radius:inherit;animation:et-pulse 2.6s ease-out infinite}
+.et-alvo:after{animation-delay:-1.3s}
+.et-anel{transform:translate(-50%,-50%) rotate(-90deg);overflow:visible}
+.et-anel circle{fill:none;stroke-width:1.3;stroke-linecap:round}
+.et-trilho{stroke:#ffdaec80}
+.et-progresso{stroke:#fff;stroke-dasharray:176;stroke-dashoffset:176;filter:drop-shadow(0 0 5px #ff48b8)}
+.et-hold{outline:0;position:absolute;left:var(--et-x);top:calc(var(--et-y) - 54px);width:min(90vw,340px);height:182px;transform:translateX(-50%);padding:128px 0 0;color:var(--claro);font-size:clamp(17px,1.4vw,22px);font-weight:500;text-shadow:0 2px 12px #3b0b2b;touch-action:none}
+.entrada-toque.et-keyboard button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.bt.et-skip,.bt.entrada-audio{--c:8px;min-height:42px;padding:0 17px;font-size:13px;font-weight:500;background:#78215c9e;color:var(--claro)}
+.bt.et-skip:before,.bt.entrada-audio:before{--c:7px;inset:1px;background:#39102f}
+.bt.et-skip .px,.bt.entrada-audio .px{inset:1px;--c:7px}
+.bt.et-skip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));right:var(--gut)}
+.bt.entrada-audio{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:var(--gut);width:48px;min-height:40px;padding:0;opacity:.79;z-index:16;transition:opacity .3s}
+.bt.entrada-audio:hover,.bt.entrada-audio:focus-visible{opacity:1}
+.bt.entrada-audio:focus-visible,.et-keyboard .bt.et-skip:focus-visible{outline-offset:-4px!important}
+.entrada-audio span{display:flex;align-items:center;gap:2.5px;height:20px}
+.entrada-audio span i{background:currentColor;width:2px;height:3px}
+.entrada-audio[aria-pressed=true] span i{height:15px;animation:som .84s ease-in-out infinite alternate}
+.entrada-audio span i:nth-child(2){animation-delay:-.6s}
+.entrada-audio span i:nth-child(3){animation-delay:-.28s}
+.entrada-audio span i:nth-child(4){animation-delay:-.75s}
+.entrada-audio span i:nth-child(5){animation-delay:-.07s}
+@keyframes som{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
+@keyframes et-pulse{0%{transform:scale(.94);opacity:1}100%{transform:scale(1.7);opacity:0}}
+@media(max-width:860px){
+ .bt.entrada-audio{left:9px;bottom:max(1svh,env(safe-area-inset-bottom));width:40px;min-height:38px}
+ .gl .proj .lista{left:57px;right:3vw;font-size:min(2.62vw,14px)}
+ .et-anel,.et-alvo{width:68px;height:68px}
+ body:has(.entrada-audio) .pe{padding-bottom:76px}
+ body:has(.entrada-audio) .pe .fim{bottom:calc(max(1svh,env(safe-area-inset-bottom)) + 44px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .entrada-audio[aria-pressed=true] span i{animation:none}
+ .entrada-audio[aria-pressed=true] span i:nth-child(odd){height:7px}
+}
+.onda-luz{position:fixed;inset:0;pointer-events:none;z-index:11} @media(max-width:860px){body:has(.entrada-audio) .hero .abre .bt{margin-left:42px}}
+
+@media(min-width:861px){
+ .et-hold{display:flex;align-items:center;justify-content:flex-start;padding:0 0 0 10px;gap:18px;transform:translateX(calc(54px - 100%));width:clamp(370px,30vw,550px);height:108px}
+ .et-hold:after{content:"";height:1px;flex:1;margin-right:113px;background:linear-gradient(90deg,#fac1df3b,#ffaad9)}
+ .bt.entrada-audio{min-height:34px;width:43px;bottom:8px;left:max(12px,1.2vw)}
+ body:has(.entrada-audio) .pe .fim{left:max(68px,calc(1.2vw + 56px))}
+}
+@media(max-width:860px){.et-hold{height:calc(105px + min(40vw,27svh));padding:calc(78px + min(40vw,27svh)) 0 0}}
+
+/* Em tela cheia o menu cobre os controles da página. */
+.menu-on .entrada-audio{visibility:hidden}

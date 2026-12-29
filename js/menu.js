@@ -36,13 +36,18 @@ if(bt&&mn){
   if(a.hash&&a.pathname===location.pathname){const x=$(a.hash);if(!x)return;e.preventDefault();x.scrollIntoView({behavior:'instant'});history.replaceState(null,'',a.hash);if(!x.hasAttribute('tabindex'))x.tabIndex=-1;fecha(false);x.focus({preventScroll:true})}});
  addEventListener('pageshow',e=>{if(e.persisted&&aberto)fecha(false)});
  // imagem que acompanha o ponteiro
+ let mao=false;
  let X=0,Y=0,x=0,y=0,qual=null;
  const mostra=a=>{const s=a&&a.dataset.img;if(s===qual)return;qual=s;if(!s){mv.classList.remove('on');return}
-  const[w,h]=a.dataset.r.split('/').map(Number),l=Math.min(innerWidth*.36,600,innerHeight*.62*w/h);mv.src=s;mv.style.width=l+'px';mv.style.height=l*h/w+'px';mv.classList.add('on');if(!calmo)mv.animate([{scale:'.72',filter:'brightness(2)'},{scale:'1',filter:'none'}],{duration:620,easing:'cubic-bezier(.16,1,.3,1)'})};
- function segue(uma){if(!aberto)return;if(uma!==1)requestAnimationFrame(segue);const dx=X-x;x+=dx*.11;y+=(Y-y)*.11;mv.style.transform=`translate(${(x-mv.offsetWidth/2).toFixed(1)}px,${(y-mv.offsetHeight/2).toFixed(1)}px) rotate(${Math.max(-12,Math.min(12,dx*.06)).toFixed(2)}deg)`}
+  const[w,h]=a.dataset.r.split('/').map(Number),l=Math.min(innerWidth*.36,600,innerHeight*.62*w/h);mao=s.includes('humano-p.webp');
+  mv.style.scale=mao?'-1 1':'';
+
+  mv.style.left=mao?'auto':'0';mv.style.right=mao?'-3vw':'auto';
+  mv.src=s;mv.style.width=(mao?Math.min(innerWidth*.48,innerHeight*1.16):l)+'px';mv.style.height=mao?'auto':l*h/w+'px';mv.classList.add('on');mv.getAnimations().forEach(a=>{if(a.transitionProperty===undefined)a.cancel()});if(!calmo&&!mao)mv.animate([{scale:'.72',filter:'brightness(2)'},{scale:'1',filter:'none'}],{duration:620,easing:'cubic-bezier(.16,1,.3,1)'});if(calmo&&fino){x=X;y=Y;segue(1);mv.onload=()=>aberto&&segue(1)}};
+ function segue(uma){if(!aberto)return;if(uma!==1)requestAnimationFrame(segue);const dx=X-x;x+=dx*.11;y+=(Y-y)*.11;if(mao){mv.style.transform='translateY('+(y-mv.offsetHeight/2)+'px) rotate('+Math.max(-3,Math.min(3,dx*.02))+'deg)';return}mv.style.transform=`translate(${(x-mv.offsetWidth/2).toFixed(1)}px,${(y-mv.offsetHeight/2).toFixed(1)}px) rotate(${Math.max(-12,Math.min(12,dx*.06)).toFixed(2)}deg)`}
  // em repouso já mostra a primeira; depois fica a última visitada, por ponteiro ou teclado
  if(fino){const mira=(u,v)=>{X=innerWidth*(.7+(u-.5)*.16);Y=innerHeight*(.4+(v-.5)*.16)};
   mn.addEventListener('pointermove',e=>{mira(e.clientX/innerWidth,e.clientY/innerHeight);const a=e.target.closest('[data-img]');if(a&&aberto)mostra(a)});
   mn.addEventListener('focusin',e=>{const a=e.target.closest('[data-img]');if(a&&aberto)mostra(a)});
-  primeira=()=>{mira(.5,.5);x=X+innerWidth*.12;y=Y;if(calmo){x=X;aberto&&segue(1)}setTimeout(()=>{if(aberto&&!qual)mostra($('[data-img]',mn))},calmo?0:720)}}
+  primeira=()=>{mira(.5,.5);x=X+innerWidth*.12;y=Y;if(calmo){x=X}setTimeout(()=>{if(aberto&&!qual){mostra($('[data-img]',mn));segue(1)}},calmo?0:720)}}
 }

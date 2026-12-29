@@ -1,0 +1,24 @@
+/* Home v7.1: altura dinamica no mobile, sem recorte na frase e transicao exclusiva nos projetos. */
+.vivo .frase .palco{overflow:visible}
+@media(max-width:860px){
+ :root{--tela:100vh}
+ @supports(height:100dvh){:root{--tela:100dvh}}
+ .hero .palco{height:var(--tela)}
+ .vivo .frase{height:calc(60svh + var(--tela))}
+ .vivo .frase .palco{height:var(--tela);min-height:0;overflow:visible}
+ .vivo .frase h2{top:max(88px,13svh);right:var(--gut)}
+ .vivo .frase .k5{left:3vw;bottom:2svh;width:min(21vw,12svh);z-index:-1}
+ .gl .proj{height:calc(765svh + var(--tela))}
+ .gl .proj .tras,.gl .proj .frente{height:var(--tela)}
+ .gl .proj .frente:has(article.on)::before{bottom:-2px;background:linear-gradient(transparent,#26091dd9 22%,#21071a 91%)}
+ .gl .proj .lista{bottom:max(1svh,env(safe-area-inset-bottom))}
+ .gl .proj article .bt{bottom:calc(max(8svh,52px) + 12px + env(safe-area-inset-bottom))}
+ .gl .proj article p{bottom:calc(max(8svh,52px) + 82px + env(safe-area-inset-bottom))}
+ .gl .passos{margin-top:calc(-1 * var(--tela))}
+ .vivo .passos .palco{height:var(--tela)}
+ .gl #cena,.gl #fundo{height:var(--tela)}
+}
+/* A sequencia de entrada/saida dos projetos e controlada por js/troca.js. */
+.gl .proj article.on h3 .ln>span{animation:none;transition:none}
+.gl .proj article.on p,.gl .proj article.on .bt{transition:none}
+.gl .proj article.on[inert] .bt{pointer-events:none}

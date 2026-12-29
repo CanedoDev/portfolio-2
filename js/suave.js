@@ -18,7 +18,7 @@ if (raiz.classList.contains('vivo')) {
   requestAnimationFrame(passo);
  }
  addEventListener('wheel', e => {
-  if (e.ctrlKey || e.defaultPrevented || raiz.classList.contains('menu-on')) return;
+  if (raiz.classList.contains('em-toque') || e.ctrlKey || e.defaultPrevented || raiz.classList.contains('menu-on')) return;
   const dy = e.deltaMode === 1 ? e.deltaY * 36 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
   if (!dy) return;
   e.preventDefault();
