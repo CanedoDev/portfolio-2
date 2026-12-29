@@ -11,6 +11,7 @@ let W=1,H=1,larga=true,R={},TT=[0,0],B={},KS=[];
 const P={x:-1,y:-1,ax:-1,ay:-1,mx:0,my:0,t:-1e9,on:false};
 let sY=scrollY,s=sY,vel=0;
 
+const unidadeProj=()=>larga?H:(R.proj.h-H)/8.25;
 function medir(){
  W=raiz.clientWidth;H=innerHeight;larga=W>860;
  for(const k in E){const r=E[k].getBoundingClientRect();R[k]={t:r.top+scrollY,h:r.height}}
@@ -18,7 +19,7 @@ function medir(){
  B.bt=el.ctaB.offsetWidth/2;B.by=(larga?.64:.73)*H;
  B.lista=el.bts.map(b=>b.offsetLeft+b.offsetWidth/2);
  // luz do fundo em cada trecho da página: [rolagem, cortina, chão]
- const f=R.passos.t+R.passos.h;KS=[[0,.28,.55],[R.frase.t,.4,.35],[R.proj.t-H*.7,.5,.4],[R.proj.t,1,.45],[R.proj.t+7.6*H,1,.4],[R.proj.t+8.4*H,.42,.35],[f-H*1.2,.42,.35],[R.quem.t,.7,.4],[R.quem.t+H,.3,.4],[R.cta.t,.5,.6],[R.pe.t+R.pe.h-H,.15,.3]];
+ const f=R.passos.t+R.passos.h;KS=[[0,.28,.55],[R.frase.t,.4,.35],[R.proj.t-H*.7,.5,.4],[R.proj.t,1,.45],[R.proj.t+7.6*unidadeProj(),1,.4],[R.proj.t+8.4*unidadeProj(),.42,.35],[f-H*1.2,.42,.35],[R.quem.t,.7,.4],[R.quem.t+H,.3,.4],[R.cta.t,.5,.6],[R.pe.t+R.pe.h-H,.15,.3]];
  if(vivo)medePalavras();if(fundo)fundo.tamanho(W,H);if(cena)ajusta()}
 
 /* ───── cena 3D: mão e placas de vidro; fundo de luz ───── */
@@ -30,14 +31,14 @@ const leve=()=>!larga||(navigator.deviceMemory||8)<=4;
 function ajusta(){
  cena.tamanho(W,H,DP);[VW,VH]=cena.vista();const w=alt(1.7)*W/H;
  // anel dos projetos: raio, centro, tamanho da peça, ângulo em que a peça para, mão
- L=W/H>1?{R:3.5,x:-w*.032,y:.2,e:Math.min(.6,.505*w/7.4),th:33,tilt:.62,m:1.73,my:.22}:{R:Math.min(2.5,w*.62),x:0,y:-.62+.3*w,e:Math.min(.6,.99*w/7.4),th:3,tilt:.62,m:Math.min(1.5,.42*w+.18),my:.55}}
+ L=W/H>1?{R:3.5,x:-w*.032,y:.2,e:Math.min(.6,.505*w/7.4),th:33,tilt:.62,m:1.73,my:.22}:{R:Math.min(2.5,w*.62),x:0,y:.32,e:Math.min(.27,.80*w/7.4),th:0,tilt:0,m:Math.min(1.05,.33*w+.12),my:.22}}
 async function liga(){
  if(cena||carregando||!cl.contains('gl'))return;carregando=true;
- try{const f=await import('./fundo.js');fundo=f.criaFundo(el.cf);fundo.tamanho(W,H);el.cf.animate([{opacity:0},{opacity:1}],{duration:1200});
-  const[c,m,p]=await Promise.all([import('./cena.js'),import('./mao.js'),import('./pecas.js')]),q=leve()?'-p':'';
+ try{const f=await import('./fundo.js?6');fundo=f.criaFundo(el.cf);fundo.tamanho(W,H);el.cf.animate([{opacity:0},{opacity:1}],{duration:1200});
+  const[c,m,p]=await Promise.all([import('./cena.js?6'),import('./mao.js'),import('./pecas.js')]),q=leve()?'-p':'';
   M3=m;const n=await c.criaCena(el.cv,{telas:[`img/t-bella${q}.webp`,`img/t-kaze${q}.webp`,`img/t-mclog${q}.webp`,'img/enzo.webp','img/c-kaze-m.webp','img/c-bella-m.webp','img/cases/matheus-garcia-mini.webp','img/cases/clarify-mini.webp'],leve:leve()});
   G={p:p.projetos(),r:p.retrato(),c:p.cacos(),j:p.alto()};cena=n;
-  DP=Math.min(devicePixelRatio||1,leve()?1.4:1.5);ajusta();cl.add('tresd');el.cv.animate([{opacity:0},{opacity:1}],{duration:900});
+  DP=Math.min(devicePixelRatio||1,leve()?1.15:1.5);ajusta();cl.add('tresd');el.cv.animate([{opacity:0},{opacity:1}],{duration:900});
   el.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();semGL()})
  }catch(e){console.warn('Sem 3D:',e.message);semGL()}}
 function semGL(){cena=fundo=null;cl.remove('gl','tresd');cl.add('plano');medir()}
@@ -52,12 +53,12 @@ const FORMAS=[0,1,2,0,1];
 const chave=(K,x)=>{let i=0;while(i<K.length-2&&x>K[i+1][0])i++;const a=K[i],b=K[i+1];return lp(a[1],b[1],lp(fx(a[0],b[0],x),sv(a[0],b[0],x),.88))};
 // lascas soltas do anel: [peça, ângulo, raio, altura, tamanho, desfoque]
 // o que cada tela mostra no miolo do cristal
-const UVP=[[1.16,1.16,-.165,-.06],[1,1,-.075,.01],[1,1,0,0],[1,1,0,0],[1,1,0,0]];
+const UVP=[[1.16,1.16,-.165,-.06],[1,1,-.075,.01],[1,1,0,0],[1,1,0,0],[1.36,1.46,-.18,-.34]];
 const CC=[[0,78,4.7,1.5,.34,0],[1,140,2.9,-1.5,.3,0],[2,205,4.2,2.1,.42,.2],[1,262,3.1,1.6,.26,0],[0,318,5.6,-1.9,.3,.3],[2,20,3.0,2.0,.2,0]];
 const rad=Math.PI/180;
 function projetos(a,now){
  const t1=sv(-.75,-.05,a),t2=sv(.42,.98,a),o=(t1*(1-t2)).toFixed(3);
- el.l1.style.cssText=`opacity:${o};transform:translate3d(${((1-t1)*-14-t2*22).toFixed(2)}vw,0,0)`;el.l2.style.cssText=`opacity:${o};transform:translate3d(${((1-t1)*14+t2*22).toFixed(2)}vw,0,0)`;
+ [el.l1,el.l2].forEach((linha,i)=>{const v=1-Number(o);linha.style.opacity=o;linha.style.clipPath='inset(-12% -12% '+(v*112-12)+'% -12%)';linha.style.transform='perspective(900px) rotateX('+(v*(i?18:-20))+'deg) translateY('+(v*18)+'%)';linha.style.filter='blur('+(v*(larga?7:3))+'px)'})
  let n=-1;CK.forEach((c,i)=>{if(Math.abs(a-c)<.5)n=i});if(abre)n=-1;
  if(n!==ativo){
   ativo=n;
@@ -133,7 +134,7 @@ function quadro(now){
  const dt=Math.min(.05,(now-ant)/1000);ant=now;if(!R.hero)return;
  sY=scrollY;s+=(sY-s)*(1-Math.exp(-dt*11));if(Math.abs(sY-s)<.3)s=sY;if(Math.abs(sY-s)>H*3)s=sY;
  const k=1-Math.exp(-dt*5),tx=P.x<0?0:P.x/W*2-1,ty=P.x<0?0:P.y/H*2-1;P.mx+=(tx-P.mx)*k;P.my+=(ty-P.my)*k;
- const a=(s-R.proj.t)/H,b=(s-R.passos.t)/H,mx=P.mx,my=P.my;const vid=[];
+ const a=(s-R.proj.t)/unidadeProj(),b=(s-R.passos.t)/H,mx=P.mx,my=P.my;const vid=[];
  if(P.moveu&&fino)el.brilhos.forEach(c=>{const x=$('.cx',c),r=c.getBoundingClientRect();if(r.bottom<0||r.top>H||!r.width)return;const u=(P.x-r.left-r.width/2)/W*2,v=(P.y-r.top-r.height/2)/H*2;x.style.cssText=`--mx:${lim(u*1.6,-1,1).toFixed(3)};--my:${lim(v*1.6,-1,1).toFixed(3)};--lx:${lim((P.x-r.left)/r.width*100,-30,130).toFixed(1)}%;--ly:${lim((P.y-r.top)/r.height*100,-40,140).toFixed(1)}%`});
 
  if(ver('hero')){const h=fx(0,R.hero.h-H,s),o=sv(.06,1,h),st=el;
@@ -142,7 +143,7 @@ function quadro(now){
   const g=sv(.02,.85,h)*46;st.bh.style.transform=`translate3d(${(-mx*.35-g).toFixed(2)}vw,${(my*.35+g*.12).toFixed(2)}vw,0) rotate(${(my*.6-g*.05).toFixed(2)}deg)`;st.br.style.transform=`translate3d(${(-mx*.35+g).toFixed(2)}vw,${(my*.35-g*.12).toFixed(2)}vw,0) rotate(${(-my*.5-g*.04).toFixed(2)}deg)`;
   st.cris.forEach((c,i)=>c.style.transform=`translate3d(${(mx*(i?1.5:1.1)+(i?-1:1)*o*26).toFixed(2)}vw,${(my*1.1-o*(i?10:60)).toFixed(2)}vh,0)`);
   st.toque.style.transform=`translate(${(-mx*.35).toFixed(2)}vw,${(my*.35).toFixed(2)}vw) scale(${(1-sv(.1,.7,h)*.62).toFixed(3)})`;
-  const q=1-sv(.0,.22,h);st.abre.style.opacity=q;st.abre.style.visibility=q<.02?'hidden':'';}}
+  const q=1-sv(.0,.22,h);st.abre.style.opacity=q;st.abre.style.visibility=!cl.contains('pronto')||q<.02?'hidden':'';}}
  if(vivo&&ver('frase')){const f=(s-R.frase.t)/(R.frase.h-H),n=el.i.length;
   el.i.forEach((x,i)=>{const inicio=.06+i/n*.5;x.style.opacity=lp(.12,1,sv(inicio,inicio+.12,f)).toFixed(3)});
   if(fino&&P.x>=0&&P.moveu)el.i.forEach(x=>{const r=x.getBoundingClientRect();x.style.setProperty('--lx',(P.x-r.left|0)+'px');x.style.setProperty('--ly',(P.y-r.top|0)+'px')});
@@ -175,7 +176,7 @@ function quadro(now){
  // desenho só do que aparece; metade dos quadros quando nada se mexe
  quadros++;P.ax=P.x;P.ay=P.y;P.moveu=false;
  if(document.hidden||cl.contains('menu-on'))return;
- const mex=now-P.t<900||Math.abs(sY-s)>.5||mao||abre,queda=lim(a-.75,0,7.2),K=[...luzFundo(),giraFundo,now*.001+queda*1.8];
+ const mex=now-P.t<900||Math.abs(sY-s)>.5||mao||abre,queda=lim(a-.75,0,7.2),K=[...luzFundo(),giraFundo,now*.001+queda*(2.2+queda*(larga?.65:.44))];
  if(fundo&&quadros%2===0)fundo.quadro(K,[P.mx*.5+.5,.5-P.my*.5,P.on&&fino?1:0]);
  if(cena&&(mex||quadros%2===0)){
   cena.quadro({mao,vidros:vid,t:now*.001,rol:s/H*.6+queda*1.75,gira:giraPo,poeira:1,cameraY});
@@ -186,8 +187,8 @@ addEventListener('pointermove',e=>{P.x=e.clientX;P.y=e.clientY;P.on=true;P.moveu
 raiz.addEventListener('pointerleave',()=>{P.on=false});
 addEventListener('resize',()=>{clearTimeout(medir.t);medir.t=setTimeout(medir,120)});
 const suave=vivo?'smooth':'auto';
-el.bts.forEach((b,k)=>b.addEventListener('click',()=>scrollTo({top:R.proj.t+CK[k]*H,behavior:suave})));
-el.art.forEach((x,k)=>$('.bt',x).addEventListener('focus',e=>{if(cena&&ativo!==k&&e.target.matches(':focus-visible'))requestAnimationFrame(()=>scrollTo(0,R.proj.t+CK[k]*H))}));
+el.bts.forEach((b,k)=>b.addEventListener('click',()=>scrollTo({top:R.proj.t+CK[k]*unidadeProj(),behavior:suave})));
+el.art.forEach((x,k)=>$('.bt',x).addEventListener('focus',e=>{if(cena&&ativo!==k&&e.target.matches(':focus-visible'))requestAnimationFrame(()=>scrollTo(0,R.proj.t+CK[k]*unidadeProj()))}));
 const vai=(e,k,href)=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||!cena||abre||k<0)return;e.preventDefault();abre={k,t0:performance.now(),href};el.art.forEach(x=>x.classList.remove('on'));try{sessionStorage.zoom='1'}catch(x){}setTimeout(()=>location.href=href,700)};
 el.alvo.addEventListener('click',e=>vai(e,ativo,el.alvo.href));el.art.forEach((x,k)=>$('.bt',x).addEventListener('click',e=>vai(e,k,e.currentTarget.href)));
 addEventListener('pageshow',e=>{if(e.persisted){abre=null;ativo=-2}});
@@ -209,8 +210,8 @@ function entrada(){
 async function comeca(){
  el.boot=1;if(vivo)partePalavras();medir();requestAnimationFrame(quadro);
  if(cl.contains('direto')){cl.add('pronto');await document.fonts.ready;medir();liga();if(location.hash.length>1){const x=$(location.hash);x&&x.scrollIntoView()}}
- else{el.boot=0;const c=$('#conta'),t0=performance.now(),fim=[document.fonts.ready,...$$('.hero .braco img').map(i=>i.decode().catch(()=>{}))];let ok=0;fim.forEach(p=>p.then(()=>ok++));
+ else{el.boot=0;const intro=$('.hero .abre');intro.style.visibility='hidden';const c=$('#conta'),t0=performance.now(),fim=[document.fonts.ready,...$$('.hero .braco img').map(i=>i.decode().catch(()=>{}))];let ok=0;fim.forEach(p=>p.then(()=>ok++));
   await new Promise(r=>{const f=n=>{const t=(n-t0)/1000,alvo=Math.min(fx(0,.95,t),t>3.2?1:.25+.75*ok/fim.length);el.boot+=(alvo-el.boot)*.16;if(alvo>=1&&el.boot>.985)el.boot=1;c.textContent=Math.round(el.boot*100);el.boot<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
-  medir();entrada();setTimeout(liga,700)}
+  medir();document.querySelector('.carga').style.display='none';try{const {aguardarToque}=await import('./entrada.js');await aguardarToque()}catch(error){console.warn('Falha na entrada',error)}intro.style.visibility='';medir();entrada();setTimeout(liga,700)}
  addEventListener('load',medir);new ResizeObserver(()=>{clearTimeout(medir.t);medir.t=setTimeout(medir,150)}).observe(document.body)}
 comeca();

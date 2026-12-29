@@ -48,3 +48,4 @@
 
 
 .acervo .obra-vidro .obra-dobra{object-fit:cover;object-position:center top}
+.acervo .obra-vidro img[src*="clarify"]{mask-image:none;object-fit:contain;inset:15%;width:70%;height:70%}

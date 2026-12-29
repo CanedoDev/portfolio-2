@@ -7,7 +7,7 @@ raiz.classList.add('pronto');
 
 if (raiz.classList.contains('gl')) {
  const canvas = document.querySelector('#fundo');
- import('./fundo.js').then(({criaFundo}) => {
+ import('./fundo.js?6').then(({criaFundo}) => {
   const fundo = criaFundo(canvas);
   const tamanho = () => fundo.tamanho(innerWidth, innerHeight);
   let g = 0, quadro = 0;

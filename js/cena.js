@@ -106,7 +106,7 @@ export async function criaCena(cv,{telas=[],leve=false,raiz='',dpMao=.5}={}){
  gl.vertexAttribPointer(0,3,gl.UNSIGNED_SHORT,true,24,0);gl.vertexAttribPointer(1,3,gl.BYTE,true,24,8);gl.vertexAttribPointer(2,2,gl.UNSIGNED_SHORT,true,24,12);gl.vertexAttribIPointer(3,4,gl.UNSIGNED_BYTE,24,16);gl.vertexAttribPointer(4,4,gl.UNSIGNED_BYTE,true,24,20);for(let i=0;i<5;i++)gl.enableVertexAttribArray(i);
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(bin,24+nv*24,nt*3),gl.STATIC_DRAW);
  // poeira
- const NPo=leve?110:220,po=new Float32Array(NPo*4);for(let i=0;i<NPo;i++){po[i*4]=(Math.random()-.5)*22;po[i*4+1]=(Math.random()-.5)*18;po[i*4+2]=-9+Math.random()*13;po[i*4+3]=Math.random()**2}
+ const NPo=leve?68:220,po=new Float32Array(NPo*4);for(let i=0;i<NPo;i++){po[i*4]=(Math.random()-.5)*22;po[i*4+1]=(Math.random()-.5)*18;po[i*4+2]=-9+Math.random()*13;po[i*4+3]=Math.random()**2}
  const vPo=gl.createVertexArray();gl.bindVertexArray(vPo);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,po,gl.STATIC_DRAW);gl.vertexAttribPointer(0,4,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(0);gl.bindVertexArray(null);
  const malha=g=>{const v=gl.createVertexArray();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,g.dados,gl.STATIC_DRAW);[[3,0],[3,12],[3,24],[3,36],[3,48]].forEach(([n,o],i)=>{gl.vertexAttribPointer(i,n,gl.FLOAT,false,60,o);gl.enableVertexAttribArray(i)});return v};
  // mapa de sombra

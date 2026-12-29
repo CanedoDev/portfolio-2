@@ -13,7 +13,7 @@ vec3 fundo(vec2 p,float As,vec4 K,vec3 Pt){
  for(int i=0;i<3;i++){float f=float(i),e=4.6*pow(2.15,f),y=(x+K.z)*e+t*(.10+.05*f)*(f==1.?-1.:1.)+f*7.3,w=y+.75*n1(y*.8+f*3.+t*.06),k=floor(w),u=w-k,h=h1(k+f*31.);
   float g=pow(max(1.-u,0.),1.6+2.2*h)*smoothstep(0.,.05+.02*f,u);g*=.25+.95*pow(max(.5+.5*sin(t*(.25+.4*h)+h*40.),0.),1.5);
   v+=g*(f==0.?.66:f==1.?.40:.10);}
- v*=en;
+ v*=en*(.72+.55*pow(.5+.5*sin(q.y*6.-t*2.7+x*13.),3.));
  float al=mix(.42,1.,smoothstep(-.62,.20,q.y))*(.86+.14*sin(q.y*2.6+t*.3+x*4.));
  v*=al*K.x;
  c+=vec3(.36,.008,.235)*v*.95+vec3(.74,.035,.455)*v*v*1.15;
@@ -35,5 +35,5 @@ export function criaFundo(cv){
  const a=sh(gl.VERTEX_SHADER,VS),b=sh(gl.FRAGMENT_SHADER,FS_FUNDO);gl.attachShader(p,a);gl.attachShader(p,b);gl.linkProgram(p);
  if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getShaderInfoLog(b)||'fundo');
  const u=n=>gl.getUniformLocation(p,n),R=u('Rs'),K=u('K'),P=u('Pt');gl.bindVertexArray(gl.createVertexArray());gl.useProgram(p);
- return{tamanho(w,h){const e=Math.min(1,720/Math.max(w,h));cv.width=Math.round(w*e);cv.height=Math.round(h*e);gl.viewport(0,0,cv.width,cv.height)},
+ return{tamanho(w,h){const e=Math.min(1,(w<=860?490:720)/Math.max(w,h));cv.width=Math.round(w*e);cv.height=Math.round(h*e);gl.viewport(0,0,cv.width,cv.height)},
   quadro(k,pt){gl.uniform2f(R,cv.width,cv.height);gl.uniform4fv(K,k);gl.uniform3fv(P,pt);gl.drawArrays(gl.TRIANGLES,0,3)}}}
