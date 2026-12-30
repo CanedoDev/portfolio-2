@@ -1,51 +1,33 @@
-/* Catálogo e composição dos cases da v4. A cena do portfólio usa a folha original. */
-.colecao{position:relative;z-index:2;padding:clamp(76px,15svh,160px) var(--gut);scroll-margin-top:var(--nav)}
-.colecao h2{margin:0 0 .65em;color:#F4C9E3;font:400 clamp(40px,7.5vw,116px)/.95 Clash}
-.obra-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,6vw,104px) clamp(18px,3vw,54px)}
-.obra-lista a{display:grid;gap:.42rem}
-.obra-lista img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#32102b;border-radius:.5rem;transition:filter .3s}
-.obra-lista a:hover img,.obra-lista a:focus-visible img{filter:brightness(1.16)}
-.obra-nome{margin-top:.4rem;color:#F4C9E3;font:400 clamp(21px,2.7vw,46px)/1 Clash}
-.obra-tipo{color:#E3BFD5;font-size:clamp(14px,1.15vw,18px)}
+/* Composição dos cases e página "Mais projetos". */
 .capa-v4 h1{font-size:clamp(60px,15vw,235px);position:relative;z-index:2}
 .capa-v4 h1 .ln,.prox-v4 .t .ln{display:block}
 .capa-v4 .peca{width:min(76%,1120px);margin:4svh auto 0}
 .capa-v4 .peca img{display:block;max-height:78svh;object-fit:contain}
 .capa-v4 .ficha{position:static;margin:4svh 0 0 auto;width:min(100%,470px)}
 .desafio-v4 h2{font-size:clamp(64px,12vw,190px)}
-.obra-copy{display:grid;gap:1em;font-size:clamp(19px,2vw,31px);line-height:1.35;max-width:36em;margin:5svh 0 0 auto;color:#F4C9E3}
+.obra-copy{display:grid;gap:1em;font-size:clamp(19px,2vw,31px);line-height:1.35;max-width:36em;margin:5svh 0 0 auto;color:#f4c9e0}
 .obra-galeria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;padding:0 var(--gut) 8svh;align-items:start}
-.obra-quadro{margin:0;background:#32102b;border-radius:.5rem;overflow:hidden}
+.obra-quadro{margin:0;background:#321022;border-radius:.5rem;overflow:hidden}
 .obra-quadro img{display:block;width:100%;height:auto}
 .prox-v4 .t{font-size:clamp(58px,12vw,185px)}
 .prox-v4 .peca img{display:block;max-height:53svh;object-fit:contain}
-@media(max-width:860px){.obra-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.capa-v4 .peca{width:100%;margin:4svh 0 0}.capa-v4 .peca img{max-height:62svh}.prox-v4 .t{margin-bottom:0}}
-@media(max-width:490px){.obra-lista,.obra-galeria{grid-template-columns:1fr}.obra-lista{gap:2rem}.obra-galeria{gap:1.5rem}}
-@media(prefers-reduced-motion:reduce){.obra-lista img{transition:none}}
+@media(max-width:860px){.capa-v4 .peca{width:100%;margin:4svh 0 0}.capa-v4 .peca img{max-height:62svh}.prox-v4 .t{margin-bottom:0}}
+@media(max-width:490px){.obra-galeria{grid-template-columns:1fr}.obra-galeria{gap:1.5rem}}
 
-/* Acervo: peças facetadas com profundidade, no mesmo vazio bordô dos cases. */
-.acervo .colecao{padding-top:0}
-.acervo-capa{position:relative;isolation:isolate;min-height:88svh;display:grid;align-content:center;justify-items:start;gap:clamp(24px,5svh,55px);padding-block:calc(var(--nav) + 30px) 8svh}
-.acervo .acervo-capa h1{font-size:clamp(78px,min(29vw,30svh),310px);line-height:.78;position:relative;z-index:2}
-.acervo-capa .bt{z-index:2}
-.acervo-cristal{position:absolute;z-index:-1;inset:8% 0 6% 36%;display:grid;place-items:center;perspective:900px}
-.acervo-cristal img{width:auto;height:min(67svh,660px);max-width:94%;object-fit:contain;transform:rotate(-22deg) rotateY(-15deg);filter:drop-shadow(0 40px 55px #5f164a)}
-.acervo-caco{position:absolute;right:0;top:24%;width:clamp(40px,9vw,125px);rotate:27deg;opacity:.68;z-index:-1}
-.acervo .obra-lista{scroll-margin-top:calc(var(--nav) + 1rem);align-items:start;gap:clamp(35px,7vw,104px) clamp(22px,4vw,64px)}
-.acervo .obra-lista li{min-width:0;perspective:900px}
-.acervo .obra-lista a{gap:1rem}
-.obra-vidro{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1.36;background:linear-gradient(133deg,#d88bb7 0%,#6e2a58 15%,#3d1835 44%,#1a081b 63%,#813463 88%,#d786b4);clip-path:polygon(10% 11%,72% 0,94% 12%,100% 57%,84% 91%,40% 100%,10% 87%,0 38%);transform:rotateY(-7deg) rotateZ(-2deg);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.obra-vidro::before,.obra-vidro::after{content:"";position:absolute;inset:0;pointer-events:none}
-.obra-vidro::before{background:linear-gradient(145deg,#fac2dd80,transparent 43%,#cc6bab49);clip-path:polygon(10% 11%,19% 21%,14% 68%,40% 100%,10% 87%,0 38%,10% 11%,72% 0,80% 14%,94% 12%,100% 57%,88% 65%,84% 91%,40% 100%,47% 88%,80% 78%,88% 65%,90% 24%,80% 14%,19% 21%)}
-.obra-vidro::after{background:radial-gradient(ellipse at 50% 49%,transparent 30%,#39112f50 63%,#231021a0 85%),linear-gradient(155deg,#f7aed020,transparent 37%,#1e0a1c60)}
-.acervo .obra-vidro img{position:absolute;inset:10%;width:80%;height:80%;object-fit:contain;border-radius:0;background:transparent;mask-image:radial-gradient(ellipse 65% 63%,#000 52%,transparent 89%)}
-.acervo .obra-lista li:nth-child(even) .obra-vidro{transform:rotateY(7deg) rotateZ(2deg)}
-.acervo .obra-lista a:is(:hover,:focus-visible) .obra-vidro{transform:rotateY(0) rotateZ(0) scale(1.045)}
-.obra-legenda{display:grid;gap:.35rem;padding-inline:.65rem}
-@media(min-width:861px){.acervo .obra-lista li:nth-child(3n + 2){margin-top:5.5svh}.acervo .obra-lista li:nth-child(3n){margin-top:11svh}}
-@media(max-width:600px){.acervo-capa{min-height:77svh}.acervo-cristal{inset:14% -10% 10% 22%;opacity:.73}.acervo-cristal img{height:52svh}.acervo-caco{right:2%;top:20%}}
-@media(prefers-reduced-motion:reduce){.obra-vidro{transition:none}}
-
-
-.acervo .obra-vidro .obra-dobra{object-fit:cover;object-position:center top}
-.acervo .obra-vidro img[src*="clarify"]{mask-image:none;object-fit:contain;inset:15%;width:70%;height:70%}
+/* Mais projetos: a hélice da página inicial com os 13 projetos (js/acervo.js) */
+.acervo .titulo.t{line-height:.8}
+.gl.vivo .acervo .proj{height:858svh}
+.gl .acervo .proj .titulo.t{font-size:min(19vw,42svh);line-height:.8}
+.gl .acervo .proj article .t{font-size:min(15vw,27svh);line-height:.79}
+.gl .acervo .proj article p{bottom:calc(9svh + 82px)}
+.gl .acervo .lista{display:block;width:min(54vw,860px);overflow:clip;-webkit-mask:linear-gradient(90deg,transparent,#000 16% 84%,transparent);mask:linear-gradient(90deg,transparent,#000 16% 84%,transparent)}
+.acervo .trilho{position:relative;display:flex;width:max-content;padding-top:10px;will-change:transform}
+.acervo .trilho button{white-space:nowrap;padding:16px 18px 10px}.acervo .lista .conta{top:6px}
+.plano .acervo .proj{padding-top:22svh}.plano .acervo .titulo.t{font-size:min(24vw,40svh)}
+@media(max-width:860px){
+ .gl.vivo .acervo .proj{height:calc(650svh + var(--tela))}
+ .gl .acervo .proj .titulo.t{font-size:min(26vw,13svh);align-content:start;padding-top:max(96px,12svh);padding-bottom:0}
+ .gl .acervo .proj article[data-n] .t{font-size:min(21vw,9.4svh)}
+ .gl .acervo .lista{left:0;right:0;width:auto}
+ .gl .acervo .trilho button{flex:none;padding:12px 11px 8px;font-size:14px;min-height:44px}
+}

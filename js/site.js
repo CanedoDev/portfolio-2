@@ -1,7 +1,8 @@
 ﻿// canedo: página inicial. Sem bibliotecas.
 import {estado,abreCena} from './abertura.js?7';
-import {criarTroca} from './troca.js?8';
-import'./menu.js?8';import'./botoes.js';import'./suave.js?7';
+import {criaHelice,ligaControles} from './helice.js?8';import {letras} from './letras.js?8';
+import {espera,aoAbrir} from './passagem.js?8';
+import'./menu.js?9';import'./botoes.js';import'./suave.js?8';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const lim=(x,a=0,b=1)=>x<a?a:x>b?b:x,fx=(a,b,x)=>a===b?+(x>a):lim((x-a)/(b-a)),sv=(a,b,x)=>{x=fx(a,b,x);return x*x*(3-2*x)},lp=(a,b,t)=>a+(b-a)*t,l3=(a,b,t)=>[lp(a[0],b[0],t),lp(a[1],b[1],t),lp(a[2],b[2],t)];
 const raiz=document.documentElement,cl=raiz.classList,vivo=cl.contains('vivo'),fino=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -10,106 +11,44 @@ const el={hu:$('.p-human'),ma:$('.p-made'),bh:$('.hero .hum'),br:$('.hero .rob')
  l1:$('.proj .l1'),l2:$('.proj .l2'),art:$$('.proj article'),alvo:$('.alvo'),lista:$('.lista'),bts:$$('.lista button'),conta:$('.lista .conta'),ph:$('.passos h2'),li:$$('.passos li'),joia:$('.passos .joia'),
  retrato:$('.retrato'),ctaH:$('.cta .hum'),ctaR:$('.cta .rob'),ctaB:$('.cta .bt'),ctaT:$$('.cta h2 .ln'),ctaP:$('.cta p'),bio:$('.bio'),prazer:$('.quem h2 .t'),nomeC:$('.nome-c'),luzes:$$('.nome .l'),cv:$('#cena'),cf:$('#fundo')};
 let W=1,H=1,larga=true,R={},TT=[0,0],B={},KS=[];
-const troca=criarTroca(el.art,el.alvo);
 const P={x:-1,y:-1,ax:-1,ay:-1,mx:0,my:0,t:-1e9,on:false};
+const hel=criaHelice({sec:E.proj,l1:el.l1,l2:el.l2,art:el.art,alvo:el.alvo,lista:el.lista,bts:el.bts,conta:el.conta,P,fino});
 let sY=scrollY,s=sY,vel=0;
 
-const unidadeProj=()=>larga?H:(R.proj.h-H)/8.25;
 function medir(){
  W=raiz.clientWidth;H=innerHeight;larga=W>860;
  for(const k in E){const r=E[k].getBoundingClientRect();R[k]={t:r.top+scrollY,h:r.height}}
  const t=el.toque.getBoundingClientRect(),p=$('.hero .palco').getBoundingClientRect();TT=[t.left+t.width/2,t.top-p.top+t.height/2];
  B.bt=el.ctaB.offsetWidth/2;B.by=(larga?.64:.73)*H;
- B.lista=el.bts.map(b=>b.offsetLeft+b.offsetWidth/2);
+ hel.mede(W,H,larga);const uP=hel.unidade();B.up=(R.passos.h-H)/3.55;
  // luz do fundo em cada trecho da página: [rolagem, cortina, chão]
- const f=R.passos.t+R.passos.h;KS=[[0,.28,.55],[R.frase.t,.4,.35],[R.proj.t-H*.7,.5,.4],[R.proj.t,1,.45],[R.proj.t+7.6*unidadeProj(),1,.4],[R.proj.t+8.4*unidadeProj(),.42,.35],[f-H*1.2,.42,.35],[R.quem.t,.7,.4],[R.quem.t+H,.3,.4],[R.cta.t,.5,.6],[R.pe.t+R.pe.h-H,.15,.3]];
- if(vivo)medePalavras();if(fundo)fundo.tamanho(W,H);if(cena)ajusta()}
+ const f=R.passos.t+R.passos.h;KS=[[0,.28,.55],[R.frase.t,.4,.35],[R.proj.t-H*.7,.5,.4],[R.proj.t,1,.45],[R.proj.t+7.6*uP,1,.4],[R.proj.t+8.4*uP,.42,.35],[f-H*1.2,.42,.35],[R.quem.t,.7,.4],[R.quem.t+H,.3,.4],[R.cta.t,.5,.6],[R.pe.t+R.pe.h-H,.15,.3]];
+ if(vivo){medePalavras();B.letras?.()}if(fundo)fundo.tamanho(W,H);if(cena)ajusta()}
 
 /* ───── cena 3D: mão e placas de vidro; fundo de luz ───── */
-let cena=null,fundo=null,M3=null,G=null,DP=1,VW=1,VH=1,L={},carregando=false;
-let cameraY=0;
+let cena=null,fundo=null,M3=null,G=null,DP=1,VW=1,VH=1,carregando=false;
 const TG=Math.tan(14*Math.PI/180),alt=z=>2*TG*(12-z);
-const px=p=>{const k=H/2/((12-p[2])*TG);return[W/2+p[0]*k,H/2-(p[1]-cameraY)*k,k]},mundo=(x,y,z=0)=>{const h=alt(z);return[(x-W/2)/H*h,(H/2-y)/H*h+cameraY]};
+const mundo=(x,y,z=0)=>{const h=alt(z);return[(x-W/2)/H*h,(H/2-y)/H*h]};
 const leve=()=>!larga||(navigator.deviceMemory||8)<=4;
 function ajusta(){
- cena.tamanho(W,H,DP);[VW,VH]=cena.vista();const w=alt(1.7)*W/H;
- // anel dos projetos: raio, centro, tamanho da peça, ângulo em que a peça para, mão
- L=W/H>1?{R:3.5,x:-w*.032,y:.2,e:Math.min(.6,.505*w/7.4),th:33,tilt:.62,m:1.73,my:.22}:{R:Math.min(2.5,w*.62),x:0,y:.32,e:Math.min(.27,.80*w/7.4),th:0,tilt:0,m:Math.min(1.05,.33*w+.12),my:.22}}
+ cena.tamanho(W,H,DP);[VW,VH]=cena.vista()}
 async function liga(){
  if(cena||carregando||!cl.contains('gl'))return;carregando=true;
- try{const f=await import('./fundo.js?7');fundo=f.criaFundo(el.cf);fundo.tamanho(W,H);el.cf.animate([{opacity:0},{opacity:1}],{duration:1200});
-  const[c,m,p]=await Promise.all([import('./cena.js?7'),import('./mao.js'),import('./pecas.js')]),q=leve()?'-p':'';
-  M3=m;const n=await c.criaCena(el.cv,{telas:[`img/t-bella${q}.webp`,`img/t-kaze${q}.webp`,`img/t-mclog${q}.webp`,'img/enzo.webp','img/c-kaze-m.webp','img/c-bella-m.webp','img/cases/matheus-garcia-mini.webp','img/cases/clarify-mini.webp'],leve:leve()});
-  G={p:p.projetos(),r:p.retrato(),c:p.cacos(),j:p.alto()};cena=n;
-  DP=Math.min(devicePixelRatio||1,leve()?1.15:1.5);ajusta();cl.add('tresd');el.cv.animate([{opacity:0},{opacity:1}],{duration:900});
+ try{const f=await import('./fundo.js?8');fundo=f.criaFundo(el.cf);fundo.tamanho(W,H);el.cf.animate([{opacity:0},{opacity:1}],{duration:1200});
+  const[c,m,p]=await Promise.all([import('./cena.js?8'),import('./mao.js'),import('./pecas.js?8')]);
+  M3=m;const n=await c.criaCena(el.cv,{telas:['img/enzo.webp?8','img/c-kaze-m.webp','img/c-bella-m.webp','img/t-mclog.webp'],leve:leve()});
+  G={p:p.projetos(),r:p.retrato(),c:p.cacos(),j:p.alto()};await hel.liga(n);cena=n;
+  DP=Math.min(devicePixelRatio||1,1.6);ajusta();cl.add('tresd');el.cv.animate([{opacity:0},{opacity:1}],{duration:900});
   el.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();semGL()})
  }catch(e){console.warn('Sem 3D:',e.message);semGL()}}
 function semGL(){cena=fundo=null;cl.remove('gl','tresd');cl.add('plano');medir()}
 const luzFundo=()=>{let i=0;while(i<KS.length-2&&s>KS[i+1][0])i++;const a=KS[i],b=KS[i+1],t=sv(a[0],b[0],s);return[lp(a[1],b[1],t),lp(a[2],b[2],t)]};
 
-/* Os cristais descem pela hélice em torno do braço. A câmera acompanha o percurso. */
-const CK=[1.55,2.85,4.15,5.45,6.75];let ativo=-1,abre=null,giraFundo=0,giraPo=0;
-const VOLTA=[[-.9,-.55],[.55,-.38],...CK.map((centro,i)=>[centro,i]),[8.35,4.75]];
-const PASSO_Y=2.8, PASSO_ANGULO=68;
-const TELAS=[0,1,6,2,7];
-const FORMAS=[0,1,2,0,1];
-const chave=(K,x)=>{let i=0;while(i<K.length-2&&x>K[i+1][0])i++;const a=K[i],b=K[i+1];return lp(a[1],b[1],lp(fx(a[0],b[0],x),sv(a[0],b[0],x),.88))};
-// o que cada tela mostra no miolo do cristal
-const UVP=[[1.16,1.16,-.165,-.06],[1,1,-.075,.01],[1,1,0,0],[1,1,0,0],[1.36,1.46,-.18,-.34]];
-// Faixas em profundidade. A distância vertical depende do relógio, nunca do scroll.
-const lascas=Array.from({length:20},(_,i)=>({
- x:((.14+i*.61803)%1),fase:(i*.3819+.11)%1,z:-1.2-(i%4)*1.5,
- tam:[.043,.024,.038,.016,.026,.054,.021][i%7]
-}));
-const rad=Math.PI/180;
-function projetos(a,now){
- const t1=sv(-.75,-.05,a),t2=sv(.42,.98,a),o=(t1*(1-t2)).toFixed(3);
- [el.l1,el.l2].forEach((linha,i)=>{const v=1-Number(o);linha.style.opacity=o;linha.style.clipPath='inset(-12% -12% '+(v*112-12)+'% -12%)';linha.style.transform='perspective(900px) rotateX('+(v*(i?18:-20))+'deg) translateY('+(v*18)+'%)';linha.style.filter='blur('+(v*(larga?7:3))+'px)'})
- let n=-1;CK.forEach((c,i)=>{if(Math.abs(a-c)<.5)n=i});if(abre)n=-1;
- if(n!==ativo){ativo=n;troca(n)}
- el.lista.classList.toggle('on',a>1&&a<7.42);
- const V=chave(VOLTA,a),u=lim(V,0,CK.length-1),q=Math.min(CK.length-2,Math.floor(u));el.conta.style.transform=`translateX(${lp(B.lista[q],B.lista[q+1],u-q)-4.5}px)`;
- const qual=Math.round(u);el.bts.forEach((b,i)=>i===qual?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
- if(!cena)return null;
- const{POSES:Q,mistura,emOnda,giro}=M3,T=now*.001,vid=[],mx=P.mx,my=P.my;
- const sobe=sv(-.85,.3,a),desce=sv(7.4,8.3,a),abreAnel=sv(.42,1.28,a),fase=-V*PASSO_ANGULO+mx*5;
- cameraY=-V*PASSO_Y;
- giraFundo=fase*.0045;giraPo=fase*rad;
- // os dedos levantam um a um na entrada e voltam a respirar a cada volta
- const on=sv(-.25,.95,a)*lp(1,.72+.28*Math.cos((u-Math.round(u))*Math.PI*2),sv(1.2,1.7,a));
- const yb=-(1-sobe)*6.4-desce*6.8;
- const mao={pose:mistura(emOnda(Q.repouso,Q.cascata,on),Q.repouso,.06+.06*Math.sin(T*.8)),rot:giro(my*4+Math.sin(T*.7)*1.2,-28+Math.sin(V*.8)*25,4+Math.sin(T*.5)),ancora:1,alvo:[L.x,cameraY+L.my+yb-u*.11+Math.sin(T*.9)*.03,0],esc:L.m,vis:a>-.86&&a<8.35?1:0};
- const poe=(th,R,y)=>{const t=th*rad;return[L.x+R*Math.sin(t),y-L.tilt*Math.cos(t)+yb*.55*desce,R*Math.cos(t)]};
- const vA=abreAnel*(1-sv(7.38,8.2,a));
- if(vA>.01)CK.forEach((c,k)=>{
-  // Cada peça tem altura e ângulo fixos. As próximas entram pela diagonal inferior.
-  if(Math.abs(k-V)>1.7)return;
-  const th=L.th+k*PASSO_ANGULO+fase;
-  const R=L.R*lp(.35,1,abreAnel),p=poe(th,R,L.y-k*PASSO_Y+Math.sin(T*.8+k*2)*.04),f=.5+.5*Math.cos(th*rad),frente=sv(.55,.9,f),yaw=th-L.th*1.18+mx*4;
-  const r=[my*4+3,yaw,Math.sin(T*.4+k*2.1)*1.2-3+k*2.4];let e=L.e*lp(.55,1,abreAnel)*lp(1,.88,1-f),z=vA*(1-sv(1.03,1.7,Math.abs(k-V))),x=0;
-  if(abre){x=lim((now-abre.t0)/820);x=x*x*(3-2*x);if(abre.k===k){p[0]*=1-x;p[1]=lp(p[1],cameraY,x);p[2]=lp(p[2],3.4,x);const h=alt(3.4);e=lp(e,Math.max(h*W/H/3.2,h/2),x**1.4);r[0]*=1-x;r[1]*=1-x;r[2]*=1-x}else z*=1-x}
-  // ao passar pela esquerda, onde fica o texto, a peça sai de foco
-  const esq=sv(-28,-62,th)*(1-sv(-112,-150,th));z*=1-esq*(larga?.82:1);
-  const v={g:G.p[FORMAS[k]],pos:p,rot:giro(...r),esc:e,vis:z,img:TELAS[k],uv:UVP[k],forca:sv(.05,.55,Math.cos(r[1]*rad)),junta:p[2]>=0?1:0,luz:lp(.5,1,frente),fosco:lp(.45,0,frente)};
-  if(P.x>=0&&fino&&!abre&&k===ativo){const m=mundo(P.x,P.y,p[2]);v.toque=[(m[0]-p[0])/e,(m[1]-p[1])/e,1]}
-  vid.push(v);
-  if(k===ativo){const s=px(p),w=7.2*e*s[2]*Math.cos(r[1]*rad),h=4.7*e*s[2];el.alvo.style.cssText=`width:${w|0}px;height:${h|0}px;transform:translate(${(s[0]-w/2)|0}px,${(s[1]-h/2)|0}px) rotate(${(-r[2]).toFixed(1)}deg)`}});
- const chuva=sv(-.6,.25,a)*(1-sv(7.4,8.25,a));
- if(chuva>.01&&!abre){
-  const leveAgora=leve(),n=leveAgora?11:lascas.length;
-  for(let i=0;i<n;i++){
-   const {x,fase,z,tam}=lascas[i],h=alt(z),ciclo=(fase+T*.336)%1;
-   const y=.62-ciclo*1.24;
-   const pos=[(x-.5)*W/H*h,cameraY+y*h,z];
-   const vis=chuva*((larga?x<.29:Math.abs(y)>.25)?.48:.89);
-   vid.push({lasca:true,g:G.c[i%3],pos,rot:giro(i*48+T*39,i*83+T*54,30*i+T*18),esc:h*tam*(larga?1:.72),vis,luz:.92,fosco:.08});
-  }
- }
- return{mao,vid}}
+const chave=(K,x)=>{let i=0;while(i<K.length-2&&x>K[i+1][0])i++;const a=K[i],b=K[i+1];return lp(a[1],b[1],lp(fx(a[0],b[0],x),sv(a[0],b[0],x),.88))},rad=Math.PI/180;
 
 /* Serviços: a palavra surge sobre o cristal, que gira para trocar de imagem. */
 const PAL=[],CP=[.62,1.67,2.72];
-const DENTRO=[{img:4,uv:[1,.77,0,0]},{img:5,uv:[1,.77,0,0]},{img:2,uv:[.35,.94,.17,.03]}];
+const DENTRO=[{img:1,uv:[1,.77,0,0]},{img:2,uv:[1,.77,0,0]},{img:3,uv:[.35,.94,.17,.03]}];
 function partePalavras(){
  el.li.forEach((li,k)=>{const h=$('h3',li),t=h.textContent;h.setAttribute('aria-label',t);const l=[...h.childNodes].flatMap(n=>[...n.textContent].map(c=>{const s=document.createElement('span');s.className='lt '+(n.className||'');s.textContent=c;s.setAttribute('aria-hidden','true');return s}));h.replaceChildren(...l);
   const ord=x=>l.map((_,i)=>[Math.sin((i+1)*x*12.9898+k*4.1)*43758.5%1,i]).sort((a,b)=>a[0]-b[0]).reduce((o,[,i],n)=>(o[i]=n/(l.length-1),o),[]);
@@ -139,7 +78,7 @@ function quadro(now){
  const tempoReal=(now-ant)/1000,dt=Math.min(.05,tempoReal);ant=now;if(!R.hero)return;
  sY=scrollY;s+=(sY-s)*(1-Math.exp(-dt*11));if(Math.abs(sY-s)<.3)s=sY;if(Math.abs(sY-s)>H*3)s=sY;
  const k=1-Math.exp(-dt*5),tx=P.x<0?0:P.x/W*2-1,ty=P.x<0?0:P.y/H*2-1;P.mx+=(tx-P.mx)*k;P.my+=(ty-P.my)*k;
- const a=(s-R.proj.t)/unidadeProj(),b=(s-R.passos.t)/H,mx=P.mx,my=P.my;const vid=[];
+ const a=hel.posicao(s),b=(s-R.passos.t)/B.up,mx=P.mx,my=P.my;const vid=[];
  if(P.moveu&&fino)el.brilhos.forEach(c=>{const x=$('.cx',c),r=c.getBoundingClientRect();if(r.bottom<0||r.top>H||!r.width)return;const u=(P.x-r.left-r.width/2)/W*2,v=(P.y-r.top-r.height/2)/H*2;x.style.cssText=`--mx:${lim(u*1.6,-1,1).toFixed(3)};--my:${lim(v*1.6,-1,1).toFixed(3)};--lx:${lim((P.x-r.left)/r.width*100,-30,130).toFixed(1)}%;--ly:${lim((P.y-r.top)/r.height*100,-40,140).toFixed(1)}%`});
 
  if(ver('hero')){const h=fx(0,R.hero.h-H,s),o=sv(.06,1,h),st=el;
@@ -155,15 +94,15 @@ function quadro(now){
   el.antes.style.opacity=sv(-.28,-.02,f).toFixed(3);el.apoio.style.opacity=sv(.6,.78,f).toFixed(3);el.apoio.style.transform=`translateY(${((1-sv(.6,.82,f))*34).toFixed(1)}px)`;}
  el.cacos.forEach((c,i)=>{if(i>2&&vivo){const f=(s-R.frase.t)/H;if(f>-1.1&&f<2.8)c.style.transform=`translate3d(${(mx*(i%2?2.2:1.2)).toFixed(2)}vw,${((.8-f)*(i%2?26:44)+my*2).toFixed(2)}vh,0) rotate(${(f*(i%2?34:-22)).toFixed(1)}deg)`}else if(vivo&&s<R.hero.h)c.style.transform=`translate3d(${(mx*(1.4+i)).toFixed(2)}vw,${(my*(1.2+i)-s/H*(24+i*16)).toFixed(2)}vh,0)`});
 
- let e=null,mao=null;cameraY=0;
- if(cl.contains('gl')&&(a>-1.1&&a<8.45||ativo>=0||el.lista.classList.contains('on'))){e=projetos(a,now);
-  if(e&&a>-1.1&&a<8.45){mao=e.mao;vid.push(...e.vid)}else cameraY=0}
- if(a>=8.45){giraFundo=-4.75*PASSO_ANGULO*.0045;giraPo=-4.75*PASSO_ANGULO*rad}else if(a<=-1.1){giraFundo=0;giraPo=0}
+ let e=null,mao=null,queda=0;hel.cameraY=0;
+ if(cl.contains('gl')&&(a>-1.1&&a<8.45||hel.ativo>=0||el.lista.classList.contains('on'))){e=hel.quadro(a,now,{M3,G,leve:leve()});
+  if(e&&a>-1.1&&a<8.45){mao=e.mao;queda=e.queda;vid.push(...e.vid)}else hel.cameraY=0}
+ if(a>=8.45){hel.giraFundo=-4.75*68*.0045;hel.giraPo=-4.75*68*rad}else if(a<=-1.1){hel.giraFundo=0;hel.giraPo=0}
  if(vivo&&b>-.6&&b<4.2)vid.push(...palavras(b,now));
 
  if(ver('quem')){const r=el.retrato.getBoundingClientRect(),d=(r.top+r.height/2-H/2)/H,ch=1-sv(.06,.8,d);
-  if(vivo){const k=(1-ch)*(larga?16:26);el.prazer.style.transform=`translate3d(${(-k-mx*.5).toFixed(2)}vw,${(my*.4).toFixed(2)}vw,0)`;el.nomeC.style.transform=`translate3d(${(k-mx*.9).toFixed(2)}vw,${(my*.6).toFixed(2)}vw,0)`}
-  if(cena){const z=.4,m=mundo(r.left+r.width/2,r.top+r.height/2,z),e=r.height/H*alt(z)/5.45;if(r.top<H&&r.bottom>0)vid.push({g:G.r,pos:[m[0]+mx*.04,m[1],z],rot:M3.giro(my*8+d*-9,mx*13-6+lim(d,0,1)**1.5*150,d*-7+Math.sin(now*.0005)*1.2),esc:e,vis:1,img:3,iw:2.12,ih:2.3,uv:[.92,1,.043,0],forca:ch,toque:P.x>=0&&fino?[(P.x-r.left-r.width/2)/H*alt(z)/e,-(P.y-r.top-r.height/2)/H*alt(z)/e,1]:[0,0,0]})}
+  if(vivo){el.prazer.style.transform=`translate3d(${(-mx*.5).toFixed(2)}vw,${(my*.4).toFixed(2)}vw,0)`;el.nomeC.style.transform=`translate3d(${(-mx*.9).toFixed(2)}vw,${(my*.6).toFixed(2)}vw,0)`}
+  if(cena){const z=.4,m=mundo(r.left+r.width/2,r.top+r.height/2,z),e=r.height/H*alt(z)/5.45;if(r.top<H&&r.bottom>0)vid.push({g:G.r,pos:[m[0]+mx*.04,m[1],z],rot:M3.giro(my*8+d*-9,mx*13-6+lim(d,0,1)**1.5*150,d*-7+Math.sin(now*.0005)*1.2),esc:e,vis:1,img:0,iw:2.12,ih:2.3,uv:[.92,1,.043,0],forca:ch,toque:P.x>=0&&fino?[(P.x-r.left-r.width/2)/H*alt(z)/e,-(P.y-r.top-r.height/2)/H*alt(z)/e,1]:[0,0,0]})}
   else if(vivo)el.retrato.style.transform=`translate3d(${(mx*8).toFixed(1)}px,${(d*-26).toFixed(1)}px,0)`}
 
  if(vivo&&ver('cta')){const c=(s-R.cta.t)/H,ap=sv(-.8,-.08,c);let pt=0;
@@ -171,7 +110,6 @@ function quadro(now){
   if(P.x>=0&&fino)pt=1-sv(30,W*.3,Math.max(0,Math.hypot(Math.max(0,Math.abs(P.x-W/2)-B.bt),P.y-by)));
   B.pt=lp(B.pt||0,pt,1-Math.exp(-dt*7));const g=(larga?B.bt:0)*sv(-.6,-.08,c)+(1-ap)*W*.42+(1-B.pt)*W*(larga?.045:.03)+Math.sin(now*.0012)*3;
   el.ctaH.style.transform=`translate3d(${(-g).toFixed(1)}px,${(my*8+(1-ap)*60).toFixed(1)}px,0)`;el.ctaR.style.transform=`translate3d(${g.toFixed(1)}px,${(my*8-(1-ap)*60).toFixed(1)}px,0)`;
-  el.ctaT.forEach((t,i)=>t.style.transform=`translate3d(${((i?1:-1)*(1-sv(-.95,-.15,c))*(larga?26:36)-mx*(i?.8:.4)).toFixed(2)}vw,0,0)`);
   const b=sv(-.62,-.22,c);el.ctaB.style.opacity=b;el.ctaB.style.scale=lp(.7,1,b).toFixed(3);el.ctaP.style.opacity=sv(-.4,-.08,c)}
  if(ver('pe',.05)&&(larga||(quadros&1))){const p=P.on&&fino&&now-P.t<4000?P.x/W:.46+Math.sin(now*.00055)*.4;luzX+=(p-luzX)*(1-Math.exp(-dt*4));const en=sv(0,.6,(s+H-R.pe.t)/R.pe.h);el.luzes.forEach((l,i)=>{const d=(luzX-[.13,.315,.5,.685,.87][i])/.17;l.style.opacity=((.10+.9*Math.exp(-d*d))*en).toFixed(3)})}
 
@@ -180,7 +118,7 @@ function quadro(now){
 
  // desenho só do que aparece; metade dos quadros quando nada se mexe
  quadros++;P.ax=P.x;P.ay=P.y;P.moveu=false;
- if(document.hidden||cl.contains('menu-on'))return;
+ if(document.hidden||cl.contains('menu-on')||cl.contains('passando')&&!hel.abre)return;
  // Evita enfileirar várias renderizações caras quando a GPU ainda está no quadro anterior.
  if(cena&&quadro.fila){
    const gl=cena.gl;
@@ -188,12 +126,12 @@ function quadro(now){
    gl.deleteSync(quadro.fila);quadro.fila=null;
  }
  const abertura=estado.inicio&&cena?abreCena(now,vid,{W,H,TT,P,alt,G,M3,sv,leve:leve()}):{};
- const mex=estado.inicio||now-P.t<900||Math.abs(sY-s)>.5||mao||abre,queda=sv(-.6,.25,a)*(1-sv(7.4,8.25,a)),K=[...luzFundo(),giraFundo*(1-queda),now*.001];
+ const mex=estado.inicio||now-P.t<900||Math.abs(sY-s)>.5||mao||hel.abre,K=[...luzFundo(),hel.giraFundo*(1-queda),now*.001];
  if(abertura.luz){K[0]+=.64*abertura.luz;K[1]+=.17*abertura.luz}
  if(fundo&&(queda>0||quadros%2===0))fundo.quadro(K,[P.mx*.5+.5,.5-P.my*.5,P.on&&fino?1:0],queda);
  if(cena&&(mex||quadros%2===0)){
-  if(mex&&dt>0){somaT+=Math.min(.12,tempoReal);if(++lento===32){const m=somaT/32;if(m>.024&&DP>.8){DP=Math.max(.8,DP*.82);ajusta()}lento=0;somaT=0}}
-  cena.quadro({android:abertura.android,mao,vidros:vid,t:now*.001,rol:s/H*.6*(1-queda),queda,gira:giraPo*(1-queda),poeira:1,cameraY});
+  if(mex&&dt>0){somaT+=Math.min(.12,tempoReal);if(++lento===32){const m=somaT/32;B.ritmo=m;const chao=Math.min(leve()?1:.8,devicePixelRatio||1);if(m>.024&&DP>chao&&!hel.abre){DP=Math.max(chao,DP*.82);ajusta()}lento=0;somaT=0}}
+  cena.quadro({android:abertura.android,mao,vidros:vid,t:now*.001,rol:s/H*.6*(1-queda),queda,gira:hel.giraPo*(1-queda),poeira:1,cameraY:hel.cameraY});
   if(estado.inicio||queda>0)quadro.fila=cena.gl.fenceSync(cena.gl.SYNC_GPU_COMMANDS_COMPLETE,0);
  }}
 
@@ -203,11 +141,8 @@ raiz.addEventListener('pointerleave',()=>{P.on=false});
 addEventListener('resize',()=>{clearTimeout(medir.t);medir.t=setTimeout(medir,120)});
 if(window.visualViewport)visualViewport.addEventListener('resize',()=>{clearTimeout(medir.t);medir.t=setTimeout(medir,120)});
 const suave=vivo?'smooth':'auto';
-el.bts.forEach((b,k)=>b.addEventListener('click',()=>scrollTo({top:R.proj.t+CK[k]*unidadeProj(),behavior:suave})));
-el.art.forEach((x,k)=>$('.bt',x).addEventListener('focus',e=>{if(cena&&ativo!==k&&e.target.matches(':focus-visible'))requestAnimationFrame(()=>scrollTo(0,R.proj.t+CK[k]*unidadeProj()))}));
-const vai=(e,k,href)=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button||!cena||abre||k<0)return;e.preventDefault();abre={k,t0:performance.now(),href};troca(-1);try{sessionStorage.zoom='1'}catch(x){}setTimeout(()=>location.href=href,700)};
-el.alvo.addEventListener('click',e=>vai(e,ativo,el.alvo.href));el.art.forEach((x,k)=>$('.bt',x).addEventListener('click',e=>vai(e,k,e.currentTarget.href)));
-addEventListener('pageshow',e=>{if(e.persisted){abre=null;ativo=-2}});
+const volta=ligaControles(hel,{art:el.art,alvo:el.alvo,bts:el.bts,pronto:()=>!!cena,suave,
+ nitido(){const d=Math.min(devicePixelRatio||1,2);if(d>DP&&(B.ritmo||.016)<.019){DP=d;ajusta()}}});
 el.toque.addEventListener('click',()=>faisca());
 function faisca(){
  for(let i=0;i<3;i++){const o=document.createElement('span');o.className='onda';el.toque.append(o);o.animate([{transform:'scale(.2)',opacity:.9},{transform:`scale(${14+i*7})`,opacity:0}],{duration:1100+i*220,delay:i*110,easing:'cubic-bezier(.15,.7,.3,1)',fill:'both'}).onfinish=()=>o.remove()}
@@ -240,8 +175,8 @@ function entrada(){
  an($('.entrada-audio'),[{opacity:0},{opacity:.79}],{delay:1200,duration:700});
  setTimeout(faisca,1300)}
 async function comeca(){
- el.boot=1;if(vivo)partePalavras();medir();requestAnimationFrame(quadro);
- if(cl.contains('direto')){cl.add('pronto');import('./som.js?7').then(m=>m.som());await document.fonts.ready;medir();liga();if(location.hash.length>1){const x=$(location.hash);x&&x.scrollIntoView()}}
+ el.boot=1;if(vivo){partePalavras();const a=letras([el.prazer.querySelector('.ln'),el.nomeC]),b=letras(el.ctaT);B.letras=()=>{a.mede();b.mede()}}medir();requestAnimationFrame(quadro);
+ if(cl.contains('direto')){cl.add('pronto');import('./som.js?7').then(m=>m.som());let ok;espera(new Promise(r=>ok=r));await document.fonts.ready;medir();liga().then(ok,ok);if(performance.getEntriesByType('navigation')[0]?.type!=='back_forward'&&location.hash.length>1){const x=$(location.hash);x&&x.scrollIntoView({behavior:'instant'})}s=sY=scrollY;aoAbrir(volta)}
  else{el.boot=0;
   const portao=import('./entrada.js?7');
   const prepara=liga().then(async()=>{if(cena){await cena.preparaAndroid();estado.robo=true;document.querySelector(".et-robo")?.remove()}}).catch(e=>console.warn('Android:',e.message));

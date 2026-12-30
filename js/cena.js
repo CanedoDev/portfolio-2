@@ -1,18 +1,18 @@
 // Cena 3D: mão humana, placas de vidro, gema e poeira. WebGL2 puro, sem biblioteca.
 import{ossos,ponto,qv,PONTA_I,PALMA}from'./mao.js';
-import{VS_VI,FS_VI}from'./vidro.js';
+import{VS_VI,FS_VI}from'./vidro.js?8';
 
 const LUZ=`
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 float cx(vec2 p,vec2 b,float s){vec2 d=abs(p)-b;return 1.-smoothstep(-s,s,max(d.x,d.y));}
 // estúdio: painéis de luz rosa e branca num vazio bordô
 vec3 estudio(vec3 d){
- vec3 c=mix(vec3(.030,.004,.018),vec3(.17,.012,.125),smoothstep(-.7,.9,d.y));
- c+=vec3(.86,.03,.56)*pow(max(dot(d,normalize(vec3(.8,-.15,.35))),0.),5.)*1.1;
+ vec3 c=mix(vec3(.030,.004,.018),vec3(.17,.012,.096),smoothstep(-.7,.9,d.y));
+ c+=vec3(.86,.03,.473)*pow(max(dot(d,normalize(vec3(.8,-.15,.35))),0.),5.)*1.1;
  vec3 a=normalize(vec3(-.55,.65,.52)),u=normalize(cross(vec3(0,1,0),a)),v=cross(a,u);
  float k=dot(d,a);if(k>0.){vec2 p=vec2(dot(d,u),dot(d,v))/k;c+=vec3(3.4,2.7,3.0)*cx(p,vec2(.42,.16),.05);}
  a=normalize(vec3(.75,.25,.6));u=normalize(cross(vec3(0,1,0),a));v=cross(a,u);
- k=dot(d,a);if(k>0.){vec2 p=vec2(dot(d,u),dot(d,v))/k;c+=vec3(3.0,.5,2.1)*cx(p,vec2(.05,.6),.03);}
+ k=dot(d,a);if(k>0.){vec2 p=vec2(dot(d,u),dot(d,v))/k;c+=vec3(3.,.5,1.833)*cx(p,vec2(.05,.6),.03);}
  return c;}`;
 
 const VS_MAO=`#version 300 es
@@ -50,16 +50,16 @@ void main(){
  vec3 lz=vec3(1.0,.84,.80)*1.5*df*ss;
  // contraluz magenta à direita e rebatida por baixo
  vec3 L2=normalize(vec3(.88,.10,-.30));float r2=clamp((dot(n,L2)+.25)/1.5,0.,1.);
- lz+=vec3(.92,.05,.98)*2.9*r2*r2;
- vec3 L3=normalize(vec3(-.55,-.72,.25));lz+=vec3(.60,.06,.80)*.60*clamp((dot(n,L3)+.4)/1.4,0.,1.);
- lz+=mix(vec3(.075,.020,.11),vec3(.17,.09,.17),n.y*.5+.5);
+ lz+=vec3(.98,.05,.39)*2.9*r2*r2;
+ vec3 L3=normalize(vec3(-.55,-.72,.25));lz+=vec3(.64,.05,.50)*.60*clamp((dot(n,L3)+.4)/1.4,0.,1.);
+ lz+=mix(vec3(.075,.020,.11),vec3(.17,.09,.133),n.y*.5+.5);
  // luz da tela na ponta do dedo
  vec3 bl=Brilho-P;float bd=dot(bl,bl);lz+=CorB*clamp((dot(n,normalize(bl))+.35)/1.35,0.,1.)/(1.+bd*2.6);
  vec3 cor=alb*lz;
  vec3 H=normalize(L+V);float r=mix(.50,.24,un),f=.04+.96*pow(1.-max(dot(H,V),0.),5.);
  float e=(ggx(max(dot(n,H),0.),r)*.75+ggx(max(dot(n,H),0.),r*.62)*.25)*.25*f/max(nv,.3);
  cor+=vec3(1.,.93,.92)*2.0*e*s*max(nl,0.);
- H=normalize(L2+V);cor+=vec3(1.,.25,.75)*ggx(max(dot(n,H),0.),.45)*.02*max(dot(n,L2),0.)*3.;
+ H=normalize(L2+V);cor+=vec3(1.,.25,.65)*ggx(max(dot(n,H),0.),.45)*.02*max(dot(n,L2),0.)*3.;
  vec3 R=reflect(-V,n);float fr=.03+.6*pow(1.-nv,4.);cor+=estudio(R)*fr*mix(.30,.7,un);
  cor=aces(cor*1.02);cor=pow(cor,vec3(1./2.2));
  float al=smoothstep(-2.3,-1.1,Yb)*Vis;cor*=.35+.65*smoothstep(-1.7,-.2,Yb);o=vec4(cor*al,al);}`;
@@ -75,8 +75,8 @@ void main(){
  float borda=max(max(fio.x,fio.y),fio.z);
  float brilho=pow(abs(dot(n,normalize(vec3(.34,.56,.73)))),12.);
  float face=.15+.36*K.y+.46*brilho;
- vec3 cor=mix(vec3(.26,.008,.18),vec3(1.,.48,.73),face);
- cor=mix(cor,vec3(1.,.77,.9),borda);
+ vec3 cor=mix(vec3(.26,.008,.142),vec3(1.,.48,.73),face);
+ cor=mix(cor,vec3(1.,.77,.893),borda);
  float alpha=Vis*(.18+.52*borda+.22*brilho+.09*K.y);
  o=vec4(cor*alpha,alpha);
 }`;
@@ -84,7 +84,7 @@ const VS_PO=`#version 300 es
 precision highp float;layout(location=0)in vec4 p;uniform mat4 VP;uniform float t,rol,dp,gi,Queda;out float a;out float k;
 void main(){vec3 q=p.xyz;q.y=mod(q.y+rol*(.6+p.w)+t*.03*(p.w+.3)+9.,18.)-9.;if(Queda>0.){
    float h=(12.-q.z)*.498656;
-   float yc=(.62-fract(p.y*.167+t*.336))*1.24*h;
+   float yc=(fract(p.y*.167+p.w*7.1+t*(.2+.26*fract(p.w*31.7)))-.5)*1.3*h;
    q.y=mix(q.y,yc,Queda);
  }
  q.x+=sin(t*.11+p.w*40.)*.4*(1.-Queda);q.xz=mat2(cos(gi),-sin(gi),sin(gi),cos(gi))*q.xz;gl_Position=VP*vec4(q,1);
@@ -120,7 +120,8 @@ export async function criaCena(cv,{telas=[],leve=false,raiz='',dpMao=.5}={}){
  const an=gl.getExtension('EXT_texture_filter_anisotropic');
  const par=(...l)=>{for(let i=0;i<l.length;i+=2)gl.texParameteri(gl.TEXTURE_2D,l[i],l[i+1])};
  const tex=(b,f,srgb)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,srgb?gl.SRGB8_ALPHA8:f===gl.RED?gl.R8:gl.RGBA8,f,gl.UNSIGNED_BYTE,b);gl.generateMipmap(gl.TEXTURE_2D);par(gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4);b.close&&b.close();return t};
- const tPele=tex(pele,gl.RGBA,true),tRel=tex(rel,gl.RED),tTelas=ims.map(b=>tex(b,gl.RGBA));
+ const tPele=tex(pele,gl.RGBA,true),tRel=tex(rel,gl.RED),tTelas={};ims.forEach((b,i)=>tTelas[i]=tex(b,gl.RGBA));
+ const indo={},poeTela=(k,u)=>indo[k]??=bmp(u).then(b=>{tTelas[k]=tex(b,gl.RGBA)});
  // malha da mão
  const dv=new DataView(bin),nv=dv.getUint16(4,true),nt=dv.getUint16(6,true),cx=[8,12,16,20].map(o=>dv.getFloat32(o,true));
  const vMao=gl.createVertexArray();gl.bindVertexArray(vMao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(bin,24,nv*24),gl.STATIC_DRAW);
@@ -186,4 +187,4 @@ export async function criaCena(cv,{telas=[],leve=false,raiz='',dpMao=.5}={}){
  function uMao(P,m,mats,Tr,VP,LP){const u=P.u;gl.uniform4fv(u.B,mats);gl.uniform4fv(u.Cx,cx);gl.uniform4fv(u.Rq,m.rot);gl.uniform3fv(u.Tr,Tr);gl.uniform1f(u.Es,m.esc);gl.uniformMatrix4fv(u.VP,false,VP);gl.uniformMatrix4fv(u.LP,false,LP)}
  // tamanho visível do plano z (para casar 3D e layout)
  const vista=(z=0)=>{const h=2*Math.tan(FOV/2)*(OL[2]-z);return[h*W/H,h]};
- return{gl,tamanho,quadro,vista,preparaAndroid:async()=>{const {android}=await import('./android.js?7');robo=android(gl,(v,f)=>fim(prog(v,f)),leve)},solta:()=>gl.getExtension('WEBGL_lose_context')?.loseContext()}}
+ return{gl,tamanho,quadro,vista,poeTela,preparaAndroid:async()=>{const {android}=await import('./android.js?7');robo=android(gl,(v,f)=>fim(prog(v,f)),leve)},solta:()=>gl.getExtension('WEBGL_lose_context')?.loseContext()}}

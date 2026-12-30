@@ -48,7 +48,7 @@ uniform mat3 R;uniform vec3 Po,Olho,Tq;uniform float Es,Vis,Luz,Fosco,Px,Junta,L
 float r1(float x){return fract(sin(x*91.7)*4373.55);}float s1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(r1(i),r1(i+1.),f);}
 float r2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 // do vinho quase apagado ao branco rosado, passando pelo magenta do post
-vec3 rampa(float v){vec3 c=mix(vec3(.098,.006,.066),vec3(.40,.016,.262),smoothstep(0.,.42,v));c=mix(c,vec3(.86,.085,.565),smoothstep(.38,.70,v));return mix(c,vec3(1.,.845,.945),smoothstep(.66,.97,v));}
+vec3 rampa(float v){vec3 c=mix(vec3(.098,.006,.055),vec3(.4,.016,.221),smoothstep(0.,.42,v));c=mix(c,vec3(.86,.085,.498),smoothstep(.38,.70,v));return mix(c,vec3(1.,.845,.928),smoothstep(.66,.97,v));}
 void main(){
  vec3 V=normalize(Olho-W),nl=N*Lado,nw=R*nl;vec3 dl=-V*R;float nv=max(dot(nw,V),.0);
  // arestas medidas em pixels: fio claro, desigual, com um halo curto
@@ -64,27 +64,27 @@ void main(){
   vec2 t=(pi.xy+(me?vec2(0):nl.xy*(K.x>.4?1.15:.8)))/Im.xy*vec2(.5,-.5)+.5;t=abs(t);t=clamp(1.-abs(1.-t),.004,.996);
   float rv=me?1.:smoothstep(.42,1.12,Fu+(K.y-.5)*.42)*.86,lo=me?0.:mix(4.6,1.1,rv);
   float ca=me?.0016*smoothstep(1.7,1.,Fu):.006;vec2 q=t*Uv.xy+Uv.zw;vec3 c;
-  if(me){c=vec3(texture(Img,q+vec2(ca,0)).r,texture(Img,q).g,texture(Img,q-vec2(ca,0)).b);c*=mix(vec3(1),vec3(.93,.70,.84),smoothstep(1.42,1.,Fu)*.75);}
+  if(me){c=vec3(texture(Img,q+vec2(ca,0)).r,texture(Img,q).g,texture(Img,q-vec2(ca,0)).b);c*=mix(vec3(1),vec3(.93,.7,.823),smoothstep(1.42,1.,Fu)*.75);}
   else{c=vec3(textureLod(Img,q+vec2(ca,0),lo).r,textureLod(Img,q,lo).g,textureLod(Img,q-vec2(ca,0),lo).b);float y=dot(c,vec3(.3,.55,.15));c=mix(rampa(y*.86),c,rv);}
   den=vec4(c,1.)*rv*Im.w;}
  vec3 c;float al;
  if(K.x>.9){ // miolo: escuro, limpo, com um pó de brilho lá dentro
   float br=smoothstep(.15,.95,s1(dot(R1.xy,vec2(1.9,2.7))*1.5+2.))*.10+luz*.22;
-  c=mix(vec3(.060,.006,.040),vec3(.19,.010,.125),smoothstep(-2.,2.4,L.y*.8-L.x*.35)*.55);al=Lado>0.?Escuro:.18;c*=al;
+  c=mix(vec3(.06,.006,.035),vec3(.19,.01,.106),smoothstep(-2.,2.4,L.y*.8-L.x*.35)*.55);al=Lado>0.?Escuro:.18;c*=al;
   if(Lado>0.){c=c*(1.-den.a)+den.rgb;al=max(al,den.a);
-   for(int i=0;i<2;i++){float fi=float(i),es=2.3+fi*2.1;vec2 q=(L+T*(.25+.5*fi)).xy*es,ce=floor(q);float h=r2(ce+fi*17.);if(h>1.02-.52*s1(dot(L.xy,vec2(1.1,-.9))+3.7)){vec2 m=fract(q)-.5-(vec2(r2(ce+3.),r2(ce+7.))-.5)*.6;float z=.022+.075*fract(h*71.)*fract(h*71.);c+=vec3(1.,.66,.86)*(1.-smoothstep(z*.4,z,length(m)))*(.22+.70*fract(h*37.))*(1.-den.a*.92);}}
-   c+=vec3(1.,.55,.83)*br*(.6-.4*den.a);
-   vec2 q=L.xy-Tq.xy;c+=vec3(1.,.42,.78)*exp(-dot(q,q)*.9)*Tq.z*.13;}
+   for(int i=0;i<2;i++){float fi=float(i),es=2.3+fi*2.1;vec2 q=(L+T*(.25+.5*fi)).xy*es,ce=floor(q);float h=r2(ce+fi*17.);if(h>1.02-.52*s1(dot(L.xy,vec2(1.1,-.9))+3.7)){vec2 m=fract(q)-.5-(vec2(r2(ce+3.),r2(ce+7.))-.5)*.6;float z=.022+.075*fract(h*71.)*fract(h*71.);c+=vec3(1.,.66,.841)*(1.-smoothstep(z*.4,z,length(m)))*(.22+.70*fract(h*37.))*(1.-den.a*.92);}}
+   c+=vec3(1.,.55,.79)*br*(.6-.4*den.a);
+   vec2 q=L.xy-Tq.xy;c+=vec3(1.,.42,.729)*exp(-dot(q,q)*.9)*Tq.z*.13;}
  }else if(K.x>.4){ // dobras: vidro inclinado, entre a mesa e a beirada
   float v=pow(.5+.5*sin(dot(nw,vec3(5.1,6.7,3.1))*2.1+K.y*6.283),2.)*.50+luz*.5;v*=(.55+.45*s1(dot(L.xy,vec2(1.3,-1.9))+K.y*7.))*Luz;
   c=rampa(clamp(v,0.,1.));al=mix(Escuro,.9,v);c*=al;c=c*(1.-den.a*.94)+den.rgb*(.80+.34*v);al=max(al,den.a);
  }else{ // beirada: cada lasca tem seu tom, que muda com o giro
   float f=dot(nw,vec3(4.7,6.1,3.3))*1.5+K.y*6.283,v=pow(.5+.5*sin(f),2.6)*(.45+.55*s1(dot(L.xy,vec2(1.7,-2.3))+K.y*9.))+luz*.55*step(.35,K.y);
   float gl=step(.62,K.y)*smoothstep(.55,.93,dot(R1,normalize(vec3(-.35+1.1*fract(K.y*13.),.45,.72))))*(.55+.75*s1(dot(L.xy,vec2(-1.3,1.9))));v=v*.80+gl;v=clamp(v*Luz*(Lado>0.?.92:.62),0.,1.);c=rampa(v);al=Lado>0.?mix(.72,.97,v):.62;
-  if(Lado>0.){vec2 u0=gl_FragCoord.xy/vec2(textureSize(Mao,0));if(Junta>0.){vec2 k=nw.xy*.05;vec4 m=vec4(textureLod(Mao,u0*Junta+k,1.5));c=mix(c,m.rgb*vec3(.95,.5,.8),m.a*.55*(1.-v));}
+  if(Lado>0.){vec2 u0=gl_FragCoord.xy/vec2(textureSize(Mao,0));if(Junta>0.){vec2 k=nw.xy*.05;vec4 m=vec4(textureLod(Mao,u0*Junta+k,1.5));c=mix(c,m.rgb*vec3(.95,.5,.74),m.a*.55*(1.-v));}
    c=mix(c,den.rgb*1.2+c*.5,den.a*.8*(1.-smoothstep(.55,.9,v)));}
   c*=al;}
- float fr=pow(1.-nv,4.)*.35;c+=vec3(1.,.40,.78)*fr*(K.x>.4?.35:.8);
- float lz=(fio*1.05+halo*.13*(1.-Fosco))*Luz*(Lado>0.?1.:.62);vec3 cf=mix(vec3(1.,.30,.72),vec3(1.,.90,.97),smoothstep(.12,.62,fio));
+ float fr=pow(1.-nv,4.)*.35;c+=vec3(1.,.4,.72)*fr*(K.x>.4?.35:.8);
+ float lz=(fio*1.05+halo*.13*(1.-Fosco))*Luz*(Lado>0.?1.:.62);vec3 cf=mix(vec3(1.,.3,.673),vec3(1.,.90,.97),smoothstep(.12,.62,fio));
  c+=cf*lz*(1.-.4*min(1.,max(c.r,c.b)));
  al=clamp(max(al,max(c.r,max(c.g,c.b))),0.,1.);o=vec4(min(c,vec3(1)),al)*Vis*fora;}`;

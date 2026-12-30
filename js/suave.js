@@ -27,7 +27,7 @@ if (raiz.classList.contains('vivo')) {
  }, { passive: false });
  addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
-  if (!a || a.closest('#menu') || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  if (!a || a.closest('#menu,.topo') || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
   const x = a.hash.length > 1 && document.querySelector(a.hash);
   if (!x) return;
   e.preventDefault();

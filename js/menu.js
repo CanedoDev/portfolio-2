@@ -1,4 +1,5 @@
 // Menu em tela cheia: três lâminas de cristal crescem a partir do botão. Usado na home e nos projetos.
+import{pulaPara,ponto}from'./passagem.js?8';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const raiz=document.documentElement,calmo=!raiz.classList.contains('vivo'),bt=$('.bm'),mn=$('#menu'),fora=$$('main,footer,.pula');
 const fino=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -22,6 +23,8 @@ if(bt&&mn){
   letras.forEach((l,i)=>l.forEach((s,j)=>anima(s,[{transform:'translateY(118%) rotate(9deg)'},{transform:'none'}],{duration:800,delay:470+i*60+j*16,easing:'cubic-bezier(.16,1,.3,1)'})));
   fins.forEach((x,i)=>anima(x,[{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],{duration:600,delay:700+i*40,easing:'cubic-bezier(.16,1,.3,1)'}));
   setTimeout(()=>{if(aberto&&v===vez)raiz.classList.add('coberto')},calmo?20:1180);primeira();if(fino&&!calmo)requestAnimationFrame(segue)}
+ // a seção troca por baixo das lâminas da passagem: aqui o menu só sai de cena, sem animar
+ function some(){if(!aberto)return;aberto=false;++vez;raiz.classList.remove('coberto','menu-on');bt.setAttribute('aria-expanded','false');fora.forEach(x=>x.inert=false);mostra(null);mn.hidden=true}
  function fecha(foco=true){
   if(!aberto)return;aberto=false;const v=++vez;raiz.classList.remove('coberto','menu-on');bt.setAttribute('aria-expanded','false');fora.forEach(x=>x.inert=false);mostra(null);if(foco)bt.focus({preventScroll:true});
   letras.flat().forEach(s=>anima(s,[{transform:'none'},{transform:'translateY(-118%)'}],{duration:380,delay:Math.random()*90,easing:'cubic-bezier(.6,0,.8,.3)'}));
@@ -30,11 +33,11 @@ if(bt&&mn){
   u.finished.then(()=>{if(v===vez)mn.hidden=true}).catch(()=>{})}
  bt.addEventListener('click',()=>aberto?fecha():abre());
  addEventListener('keydown',e=>{if(e.key==='Escape'&&aberto)fecha()});
- $$('.topo a').forEach(a=>a.addEventListener('click',()=>aberto&&fecha(false)));
- // mesma página: a rolagem acontece por baixo das lâminas, que abrem já no lugar certo
- mn.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.target||e.metaKey||e.ctrlKey||e.shiftKey)return;
-  if(a.hash&&a.pathname===location.pathname){const x=$(a.hash);if(!x)return;e.preventDefault();x.scrollIntoView({behavior:'instant'});history.replaceState(null,'',a.hash);if(!x.hasAttribute('tabindex'))x.tabIndex=-1;fecha(false);x.focus({preventScroll:true})}});
- addEventListener('pageshow',e=>{if(e.persisted&&aberto)fecha(false)});
+ // mesma página: as lâminas crescem do ponto do clique, a rolagem acontece por baixo e elas abrem já no lugar certo
+ for(const area of[mn,$('.topo')])area.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||a.target||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  if(a.hash&&a.pathname===location.pathname){const x=$(a.hash);if(!x)return;e.preventDefault();
+   pulaPara(ponto(e,a),()=>{some();x.scrollIntoView({behavior:'instant'});history.replaceState(null,'',a.hash);if(!x.hasAttribute('tabindex'))x.tabIndex=-1;x.focus({preventScroll:true})})}});
+ addEventListener('pageshow',e=>{if(e.persisted&&aberto)some()});
  // imagem que acompanha o ponteiro
  let mao=false;
  let X=0,Y=0,x=0,y=0,qual=null;

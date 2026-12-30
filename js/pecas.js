@@ -1,5 +1,5 @@
 // Desenho dos cristais usados na página. Contornos de caco: um lado longo e reto, cantos agudos, uma beirada mais larga que as outras.
-import{cristal}from'./vidro.js';
+import{cristal}from'./vidro.js?8';
 const B={h:.42,lb:[.17,.50],passo:.66,mesa:.77};
 export const projetos=()=>[
  cristal([[-3.8,-.95],[-2.55,1.3],[2.2,2.5],[3.3,1.95],[3.62,.2],[2.45,-1.75],[.1,-2.35],[-2.7,-1.8]],{...B,semente:11}),

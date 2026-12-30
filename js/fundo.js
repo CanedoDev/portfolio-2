@@ -5,10 +5,10 @@ float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h1(i),h
 // p: 0..1 com y para cima; As: proporção; K: cortinas, clarão do chão, giro da câmera, tempo; Pt: ponteiro x,y,força
 vec3 fundo(vec2 p,float As,vec4 K,vec3 Pt){
  vec2 q=vec2((p.x-.5)*As,p.y-.5);float t=K.w,l=min(As,1.9)*.5;
- vec3 c=mix(vec3(.060,.012,.046),vec3(.098,.014,.072),smoothstep(.75,.0,length(q*vec2(1./l*.55,1.05))));
- c+=vec3(.40,.022,.255)*exp(-(q.x*q.x*1.25+(q.y+.60)*(q.y+.60)*4.2))*K.y;
+ vec3 c=mix(vec3(.06,.012,.038),vec3(.098,.014,.059),smoothstep(.75,.0,length(q*vec2(1./l*.55,1.05))));
+ c+=vec3(.4,.022,.224)*exp(-(q.x*q.x*1.25+(q.y+.60)*(q.y+.60)*4.2))*K.y;
  // cortinas: tecido de luz. Dobras largas dão o volume, dobras finas dão o risco; cada uma tem um lado seco e outro que se desfaz
- float yLuz=q.y+t*.41664;
+ float yLuz=q.y-t*.41664;
  float ondas=.030*sin(q.y*1.9+t*.23)+.012*sin(q.y*4.7-t*.31);
  float x=q.x/l+mix(ondas,.03*sin(yLuz*1.9)+.012*sin(yLuz*4.7),Queda),v=0.;
  float en=exp(-x*x*3.0)*(.70+.30*sin(t*.17+x*3.));
@@ -18,19 +18,19 @@ vec3 fundo(vec2 p,float As,vec4 K,vec3 Pt){
  v*=en*(.72+.55*pow(.5+.5*mix(sin(q.y*6.-t*2.7+x*13.),sin(yLuz*6.+x*13.),Queda),3.));
  float al=mix(.42,1.,smoothstep(-.62,.20,q.y))*(.86+.14*sin(q.y*2.6+t*.3+x*4.));
  v*=al*K.x;
- c+=vec3(.36,.008,.235)*v*.95+vec3(.74,.035,.455)*v*v*1.15;
- vec2 m=q-vec2((Pt.x-.5)*As,Pt.y-.5);c+=vec3(.34,.025,.225)*exp(-dot(m,m)*9.)*Pt.z*(.5+.5*K.x);
- // Traços de luz viajam no mesmo sentido e ritmo das lascas.
+ c+=vec3(.36,.008,.196)*v*.95+vec3(.74,.035,.411)*v*v*1.15;
+ vec2 m=q-vec2((Pt.x-.5)*As,Pt.y-.5);c+=vec3(.34,.025,.193)*exp(-dot(m,m)*9.)*Pt.z*(.5+.5*K.x);
+ // Traços de luz sobem junto com as lascas; coluna, ritmo e comprimento são sorteados.
  if(Queda>0.){
    float faixa=p.x*max(21.,37.*As),k=floor(faixa),r=h1(k+8.);
-   float linha=abs(fract(faixa)-.5);
-   float y=fract((p.y+t*.41664)*.8064516+h1(k+42.));
+   float linha=abs(fract(faixa)-.5-(h1(k+91.)-.5)*.72);
+   float y=fract((t*.41664*(.62+.8*h1(k+17.))-p.y)*.8064516+h1(k+42.));
    float risco=exp(-linha*83.)+.095*exp(-linha*12.);
    float cauda=pow(max(0.,1.-y/(.11+.24*r)),2.)*smoothstep(0.,.008,y);
    c+=vec3(1.,.26,.61)*risco*cauda*(.12+r*.58)*Queda;
  }
  // borda: escurece devagar para o bordô, nunca para o preto
- float b=smoothstep(.62,1.18,length(q*vec2(1./l*.80,1.42)));c=mix(c,vec3(.050,.012,.042),b*.88);
+ float b=smoothstep(.62,1.18,length(q*vec2(1./l*.80,1.42)));c=mix(c,vec3(.05,.012,.032),b*.88);
  return c;}`;
 const VS=`#version 300 es
 void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0,1);}`;

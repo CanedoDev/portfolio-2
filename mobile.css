@@ -10,11 +10,9 @@
   .hero .abre { bottom: max(3svh, 20px); gap: clamp(10px, 2.5svh, 20px); }
   .hero .abre p { max-width: 22ch; font-size: clamp(17px, 4.4vw, 21px); line-height: 1.25; }
   .hero .abre .bt { min-height: 54px; }
-  .vivo .frase { height: 160svh; }
   .vivo .frase h2 { top: 12svh; }
   .vivo .frase .apoio { bottom: 12svh; }
-  .gl .proj { height: 865svh; }
-  .gl .proj article h3 { left: 5vw; right: 5vw; max-width: 90vw; font-size: clamp(52px, 18vw, 116px); line-height: .88; overflow-wrap: anywhere; }
+  .gl .proj article .t { left: 5vw; right: 5vw; max-width: 90vw; font-size: clamp(52px, 18vw, 116px); line-height: .88;  }
   .gl .proj article p { left: 6vw; right: 6vw; width: auto; max-width: 34ch; bottom: calc(10svh + 74px); }
   .gl .proj article .bt { left: 6vw; bottom: calc(10svh + 10px); max-width: 88vw; }
   .gl .proj .lista { left: 4vw; right: 4vw; }
@@ -33,7 +31,7 @@
   .hero .abre { bottom: 4svh; gap: 12px; }
   .hero .abre p { max-width: 100%; font-size: clamp(15px, 2.25svh, 18px); }
   .vivo .frase .apoio { bottom: 23svh; }
-  .gl .proj article[data-n] h3 { font-size: min(20vw, 9svh); top: max(72px, 11svh); }
+  .gl .proj article[data-n] .t { font-size: min(20vw, 9svh); top: max(72px, 11svh); }
   .gl .proj article p { bottom: calc(8svh + 82px); font-size: clamp(14px, 2svh, 16px); }
   .gl .proj article .bt { bottom: calc(8svh + 12px); min-height: 46px; }
   .gl .proj .lista { bottom: 1svh; }
@@ -43,6 +41,6 @@
   .topo nav:has(.entrada-audio) { gap: 5px; }
   .topo nav .entrada-audio#entrada-toque-audio { font-size: 11px; padding: 6px; min-height: 40px; max-width: 72px; white-space: normal; line-height: 1.15; margin: 0; }
   .topo nav:has(.entrada-audio) button[aria-controls=menu] { padding-inline: 12px; min-width: 80px; width: auto; gap: 8px; }
-  .gl .proj .frente:has(article.on)::before { content: ''; position: absolute; inset: 57% 0 0; pointer-events: none; background: linear-gradient(transparent,#26091dd9 22%,#21071ae6 100%); }
+  .gl .proj .frente:has(article.on)::before { content: ''; position: absolute; inset: 57% 0 0; pointer-events: none; background: linear-gradient(transparent,#260917d9 22%,#210715e6 100%); }
   .gl .proj .lista { z-index: 3; }
 }
